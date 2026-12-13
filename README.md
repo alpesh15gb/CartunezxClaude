@@ -29,31 +29,15 @@ sudo usermod -aG docker $USER                    # then log out and back in
 docker compose version                           # should print a version
 ```
 
-### 1.2 Let the server read this private repository (deploy key)
+### 1.2 Repository access
 
-```bash
-ssh-keygen -t ed25519 -f ~/.ssh/cartunez_repo -N "" -C "cartunez-vps-read"
-cat ~/.ssh/cartunez_repo.pub
-```
-
-Copy the line it prints. In GitHub open this repository, **Settings > Deploy keys > Add deploy key**, paste it, name it `VPS read`, and leave **Allow write access** unticked.
-
-Then tell SSH to use that key for GitHub:
-
-```bash
-cat >> ~/.ssh/config <<'EOF'
-Host github.com
-  IdentityFile ~/.ssh/cartunez_repo
-  IdentitiesOnly yes
-EOF
-ssh -T git@github.com     # answer "yes"; it should greet you by repo name
-```
+This repository is **public**, so the server can clone it over HTTPS with no key. If you make it private later, add a read-only deploy key: run `ssh-keygen -t ed25519 -f ~/.ssh/cartunez_repo -N ""` on the VPS, paste `~/.ssh/cartunez_repo.pub` into **Settings > Deploy keys** (write access off), and switch the server's remote with `git -C /opt/cartunez remote set-url origin git@github.com:alpesh15gb/CartunezxClaude.git`.
 
 ### 1.3 Clone and start the site
 
 ```bash
 sudo mkdir -p /opt/cartunez && sudo chown $USER:$USER /opt/cartunez
-git clone git@github.com:alpesh15gb/CartunezxClaude.git /opt/cartunez
+git clone https://github.com/alpesh15gb/CartunezxClaude.git /opt/cartunez
 cd /opt/cartunez
 docker compose up -d --build
 curl -I http://127.0.0.1:8080/      # expect HTTP/1.1 200 OK
