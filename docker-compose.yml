@@ -1,0 +1,8 @@
+services:
+  cartunez:
+    build: .
+    image: cartunez-site:latest
+    container_name: cartunez-site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"   # only reachable through the host nginx
