@@ -1534,7 +1534,7 @@ footer .wrap{position:relative;z-index:1}
 <footer>
   <div class="wrap">
     <div class="ft">
-      <div><img src="assets/img/logo.png" alt="Cartunez" width="504" height="456"><p style="max-width:30ch">Car accessories and customisation on S.P. Road, Secunderabad.</p><p class="ft-note">Preview. Parts and prices are from cartunez.in in December 2026. The 3D car is an original concept model made for this site, not a real vehicle or a Cartunez build. Photos marked as examples and the shop's part pictures are free Unsplash photos, not the exact items. Build photos are from the shop's Instagram; ones marked promo are promotional images. Fonts: Inter, Inter Tight and JetBrains Mono (SIL Open Font License). 3D scene built with three.js (MIT); studio ideas from the Dioramas project (MIT).</p></div>
+      <div><img src="assets/img/logo.png" alt="Cartunez" width="504" height="456"><p style="max-width:30ch">Car accessories and customisation on S.P. Road, Secunderabad.</p><p class="ft-note">Preview. Parts and prices are from cartunez.in in December 2026. The 3D car is &ldquo;Car Concept&rdquo; by Eric Chadwick / Darmstadt Graphics Group from the Khronos glTF Sample Assets (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), based on a CC0 model by Unity Fan; recoloured, logos removed, plate replaced and compressed for this site. It is a concept, not a real vehicle or a Cartunez build. Photos marked as examples and the shop's part pictures are free Unsplash photos, not the exact items. Build photos are from the shop's Instagram; ones marked promo are promotional images. Fonts: Inter, Inter Tight and JetBrains Mono (SIL Open Font License). 3D scene built with three.js (MIT); studio ideas from the Dioramas project (MIT).</p></div>
       <div><h4>Shop</h4><a href="#shop-audio">Audio</a><a href="#shop-lighting">Lighting</a><a href="#shop-interior">Interior</a><a href="#shop-exterior">Exterior</a><a href="#shop-cameras">Cameras</a><a href="#shop-utility">Utility</a></div>
       <div><h4>Cartunez</h4><a href="#builds">Builds</a><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Visit</a></div>
       <div><h4>Contact</h4><a href="tel:+919949695030">+91 99496 95030</a><a href="https://wa.me/919949695030" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:adnan@cartunez.in">adnan@cartunez.in</a><a href="https://www.instagram.com/cartunez_hyd/" target="_blank" rel="noopener">Instagram @cartunez_hyd</a></div>
@@ -2099,6 +2099,7 @@ function start3D() {
       go.observe($("#stage8"));
       $("#garage").addEventListener("pointermove", e => { if (g3) g3.setPointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, {passive: true});
       $$("#svcList a").forEach(a => a.addEventListener("pointerenter", () => { if (sph) { sph.pulse(); sph.spin(.02); } }));
+      if (g3.ready) { g3.ready.then(() => ok()); setTimeout(ok, 6000); return; }
     } catch (err) { console.warn("3D off:", err.message); html8.classList.add("no3d"); g3 = false; } ok(); };
     s.onerror = () => { html8.classList.add("no3d"); ok(); };
     document.head.appendChild(s);

@@ -8,6 +8,8 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -279,6 +281,43 @@ export function mount(canvas, opts = {}) {
   }));
   interior.visible = true;
 
+  /* ---------- detailed model ----------
+     "Car Concept" by Eric Chadwick / Darmstadt Graphics Group, from the Khronos glTF Sample Assets,
+     licensed CC BY 4.0, based on a CC0 model by Unity Fan. Changed for Cartunez: logos removed,
+     plate replaced, paint recoloured, geometry simplified and compressed. */
+  const proc = [body, cabin, tub, spoiler, interior, ...wells, ...wheels];
+  strips.forEach(segs => segs.forEach(sg => proc.push(car.children.find(c => c.material === sg.m))));
+  proc.forEach(o => { if (o) o.visible = false; });
+  const model = new THREE.Group(); model.rotation.y = Math.PI / 2; model.position.x = -0.15; car.add(model);
+  const lamps = { head: [], brake: [], signal: [], dash: [] };
+  const paintB = new THREE.MeshPhysicalMaterial({ color: 0x0b0c0f, metalness: 0.6, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.8 });
+  const paintR = new THREE.MeshPhysicalMaterial({ color: 0xa8121a, metalness: 0.45, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.8 });
+  let modelOn = 0;
+  const ready = new Promise(res => {
+    const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+    loader.load(opts.model || "assets/models/car.glb", g => {
+      g.scene.traverse(o => {
+        if (!o.isMesh) return;
+        const n = (o.material && o.material.name) || "";
+        if (/^Paint [12]/.test(n)) {
+          const red = /^Paint 2/.test(n), m = o.material.clone();
+          m.color.set(red ? 0x9e1119 : 0x0a0b0d); m.metalness = red ? 0.5 : 0.65; m.roughness = Math.max(m.roughness, 0.38);
+          if (m.clearcoat !== undefined) { m.clearcoat = 0.8; m.clearcoatRoughness = 0.14; }
+          if (m.iridescence) m.iridescence = 0; o.material = m;
+        }
+        else if (n === "Glass") { o.material = glass; o.renderOrder = 2; }
+        else if (n === "Headlight") { o.material = o.material.clone(); lamps.head.push(o.material); }
+        else if (n === "Brakelight") { o.material = o.material.clone(); lamps.brake.push(o.material); }
+        else if (n === "Signallight") { o.material = o.material.clone(); lamps.signal.push(o.material); }
+        else if (n === "Dashboard") { lamps.dash.push(o.material); }
+        if (o.material && o.material.envMapIntensity !== undefined && o.material !== glass) o.material.envMapIntensity = Math.min(o.material.envMapIntensity, 0.9);
+      });
+      model.add(g.scene);
+      try { renderer.compile(scene, camera); } catch (e) {}
+      res(true);
+    }, undefined, () => { proc.forEach(o => { if (o) o.visible = true; }); res(false); });
+  });
+
   /* ---------- the studio ---------- */
   const floorSize = 60;
   const reflector = new Reflector(new THREE.PlaneGeometry(floorSize, floorSize), { textureWidth: 512, textureHeight: 512, color: 0x9a9a9a, multisample: mobile ? 0 : 4 });
@@ -341,14 +380,14 @@ export function mount(canvas, opts = {}) {
   /* ---------- camera choreography ---------- */
   const SHOTS = mobile ? [
     { p: [4.9, 1.7, 6.4], t: [0.25, 1.5, 0] },
-    { p: [4.4, 1.0, 2.6], t: [2.0, 0.65, 0.2] },
+    { p: [5.2, 1.1, 3.4], t: [1.6, 0.65, 0.2] },
     { p: [0.3, 1.0, 7.6], t: [0, 0.6, 0] },
     { p: [1.6, 3.2, 5.2], t: [0.0, 0.8, 0] },
     { p: [-5.8, 1.5, 4.4], t: [-0.6, 0.6, 0] },
     { p: [6.6, 2.8, -6.2], t: [0, 0.6, 0] }
   ] : [
     { p: [3.9, 1.15, 6.9], t: [0.15, 0.95, 0] },
-    { p: [4.0, 0.95, 2.1], t: [2.0, 0.66, 0.25] },
+    { p: [4.7, 1.05, 2.7], t: [1.7, 0.66, 0.25] },
     { p: [0.25, 0.85, 6.4], t: [0, 0.58, 0] },
     { p: [2.4, 2.1, 4.6], t: [0.05, 0.75, 0] },
     { p: [-5.2, 1.35, 3.9], t: [-0.5, 0.62, 0] },
@@ -368,11 +407,11 @@ export function mount(canvas, opts = {}) {
 
   /* ---------- anchors for the HTML hotspots ---------- */
   const ANCH = {
-    lighting: { p: new THREE.Vector3(2.2, 0.68, 0.5), n: new THREE.Vector3(1, 0, 0.4) },
-    exterior: { p: new THREE.Vector3(X0 + 0.05 * L, top(0.045) + 0.06, 0.45), n: new THREE.Vector3(-0.3, 1, 0.3) },
-    audio: { p: new THREE.Vector3(0.42, 0.62, 0.93), n: new THREE.Vector3(0, 0, 1) },
-    interior: { p: new THREE.Vector3(0.45, 1.12, -0.2), n: new THREE.Vector3(0.3, 1, 0) },
-    cameras: { p: new THREE.Vector3(-2.24, 0.62, 0), n: new THREE.Vector3(-1, 0.2, 0) }
+    lighting: { p: new THREE.Vector3(2.05, 0.66, 0.5), n: new THREE.Vector3(1, 0, 0.4) },
+    exterior: { p: new THREE.Vector3(-1.72, 0.98, 0.45), n: new THREE.Vector3(-0.3, 1, 0.3) },
+    audio: { p: new THREE.Vector3(0.25, 0.6, 0.98), n: new THREE.Vector3(0, 0, 1) },
+    interior: { p: new THREE.Vector3(0.35, 1.0, -0.2), n: new THREE.Vector3(0.3, 1, 0) },
+    cameras: { p: new THREE.Vector3(-2.06, 0.42, 0), n: new THREE.Vector3(-1, 0.2, 0) }
   };
   const vp = new THREE.Vector3();
   function anchors() {
@@ -426,6 +465,11 @@ export function mount(canvas, opts = {}) {
       const v = lerp(idle, peak, on * flick * state.lights);
       s.m.color.copy(s.base).multiplyScalar(v);
     }));
+    const lon = since < 0 ? 0 : smooth(0, 0.6, since) * flick * state.lights;
+    lamps.head.forEach(m => m.emissiveIntensity = lerp(0.15, 9, lon));
+    lamps.brake.forEach(m => m.emissiveIntensity = lerp(0.25, 5, since < 0 ? 0 : smooth(0.3, 1.0, since) * state.lights));
+    lamps.signal.forEach(m => m.emissiveIntensity = lerp(0.1, 3, since < 0 ? 0 : smooth(0.5, 1.2, since) * state.lights));
+    modelOn = damp(modelOn, model.children.length ? 1 : 0, 2.5, dt);
     const hal = lerp(0.7, 1.8, state.lights) * (since >= 0 && since < 0.35 ? (Math.sin(since * 80) > 0 ? 1 : 0.4) : 1);
     haloMat.color.setScalar(hal);
     beamMat.uniforms.uI.value = lerp(0.015, 0.07, state.lights);
@@ -463,7 +507,7 @@ export function mount(canvas, opts = {}) {
     get lit() { return state.igniteAt >= 0; },
     setVisible(v) { visible = v; if (v && state.running && !raf) { clock.getDelta(); raf = requestAnimationFrame(frame); } },
     renderOnce() { const r = state.running; state.running = false; visible = true; frame(); state.running = r; },
-    shots: SHOTS.length, dbg: { interior, cabin, body, beam, halo, dust, under, key, bloom, scene },
+    ready, shots: SHOTS.length, dbg: { interior, cabin, body, beam, halo, dust, under, key, bloom, scene },
     renderer
   };
   /* compile shaders up front so the first scroll doesn't stutter */
