@@ -12,10 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/thar-night.jpg">
 <link rel="icon" href="assets/img/logo.png">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pre")</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@300;400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoPartsStore","name":"Cartunez","image":"assets/img/logo.png","telephone":"+91-99496-95030","email":"adnan@cartunez.in","address":{"@type":"PostalAddress","streetAddress":"Shop No. 12 & 13, Veer Hanuman Temple, S.P. Road","addressLocality":"Secunderabad, Hyderabad","addressRegion":"Telangana","postalCode":"500003","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:30","closes":"18:00"}],"sameAs":["https://www.instagram.com/cartunez_hyd/"]}
 </script>
@@ -879,10 +877,356 @@ header.top .brand{transition:opacity .35s}
 .art .br{top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(10,12,15,.72);border:1px solid var(--line);color:#e9ecef;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .pd .art .br{top:16px;left:16px}
 .lightbox img.small{max-width:min(92vw,var(--nw,600px));height:auto}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/intertight.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:700;font-display:swap;src:url(assets/fonts/intertight-700i.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jbmono.woff2) format('woff2')}
+/* ===== v8: night garage revamp (Dec 2026) =====
+   IDEA: a dark studio with an original 3D concept car; scroll moves the camera to each thing Cartunez fits and every stop opens that shelf of the shop.
+   TYPE: Inter Tight for display, Inter for reading, JetBrains Mono for labels. Self-hosted (OFL).
+   MOTION: loader, pixel reveal, scroll-driven 3D, picture tunnel, fanned build deck, particle sphere, parallax band, micro-interactions; all calm with reduced motion. */
+:root{
+  --bg:#07080a;--bg2:#0c0e11;--panel:#111418;--panel2:#171b21;
+  --line:rgba(236,240,245,.08);--line2:rgba(236,240,245,.16);
+  --text:#eef0f3;--muted:#9ba4ae;--faint:#6c7681;
+  --disp:"Inter Tight",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --wrap:min(1320px,100% - 48px);--hd:76px;--r:20px;
+  --spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1);
+}
+html{background:var(--bg)!important}
+body{font-family:var(--body);letter-spacing:-.005em}
+h1,h2,h3{font-family:var(--disp);font-stretch:100%;font-style:normal;font-weight:700;letter-spacing:-.035em;line-height:1}
+h1{font-size:clamp(44px,7.4vw,112px)}
+h2{font-size:clamp(34px,4.8vw,72px)}
+h3{font-size:20px;letter-spacing:-.02em;font-weight:650}
+h1,h2,h3,.x8 h1,.x8 h2,.x8 h3{text-transform:none!important;background:none;-webkit-text-fill-color:currentColor}
+.x8 .bx .big,.ft-word{-webkit-text-fill-color:transparent}
+.lede{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.btn{border-radius:999px;font-weight:550}
+.btn8{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03);transition:transform .35s var(--spring),background .25s,border-color .25s,box-shadow .35s;will-change:transform;white-space:nowrap}
+.btn8:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.btn8:active{transform:scale(.96)}
+.btn8.lite{background:#f3f4f6;color:#0a0b0d;border-color:#f3f4f6}
+.btn8.lite:hover{background:#fff;box-shadow:0 10px 40px -10px rgba(255,255,255,.35)}
+.btn8.red{background:linear-gradient(180deg,#ee343b,#b8151c);border-color:#ff5a5f;color:#fff;box-shadow:0 14px 40px -14px rgba(208,38,45,.7),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn8 svg{width:18px;height:18px}
+.tlink{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:550;border-bottom:1px solid var(--line2);padding-bottom:3px;transition:gap .3s var(--out),border-color .3s}
+.tlink:hover{gap:14px;border-color:var(--text)}
+.tlink svg{width:16px;height:16px}
+
+/* letter roll used by nav pills and links */
+.roll{display:inline-flex;overflow:hidden;line-height:1.25;height:1.25em;vertical-align:top}
+.roll i{display:flex;flex-direction:column;font-style:normal}
+.roll b{font-weight:inherit;display:block;transition:transform .55s var(--out);transition-delay:calc(var(--i) * 16ms)}
+.roll b+b{color:#fff}
+a:hover>.roll b,button:hover>.roll b,a:focus-visible>.roll b{transform:translateY(-100%)}
+
+/* header */
+header.top{background:transparent!important;border:0!important;backdrop-filter:none!important;position:fixed;left:0;right:0;top:0;transition:transform .5s var(--out)}
+header.top .hd{height:var(--hd);display:flex;align-items:center;gap:14px;width:min(1400px,100% - 32px)}
+header.top .brand img{height:46px;width:auto}
+html.hd-hide header.top{transform:translateY(-110%)}
+nav.main{margin-inline:auto;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(18,20,24,.62);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+nav.main a{text-transform:none!important;letter-spacing:-.005em!important;font-family:var(--body)!important;padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:550;color:#c9ced4;text-decoration:none;transition:background .25s,color .25s}
+nav.main a:hover{background:rgba(255,255,255,.07);color:#fff}
+nav.main a[aria-current=page]{background:#f2f3f5;color:#0a0b0d}
+nav.main a[aria-current=page] .roll b+b{color:#0a0b0d}
+header.top .icb{background:rgba(18,20,24,.62);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:999px}
+.hd-cta{height:42px;padding:0 18px;font-size:14px}
+@media (max-width:1000px){.hd-cta{display:none}}
+body:not(.v-home) main{padding-top:var(--hd)}
+
+/* loader */
+#ldr{position:fixed;inset:0;z-index:300;background:#050607;display:grid;place-items:center;transition:opacity .5s ease}
+#ldr .in{display:grid;justify-items:center;gap:22px;width:min(420px,80vw)}
+#ldr img{width:112px;height:auto;opacity:0;transform:translateY(12px) scale(.96);animation:ldrUp .9s var(--out) .1s forwards}
+#ldr .word{display:flex;gap:.02em;font:800 clamp(30px,6vw,54px)/1 var(--disp);letter-spacing:-.02em;overflow:hidden}
+#ldr .word span{display:inline-block;transform:translateY(110%);animation:ldrUp .9s var(--out) forwards;animation-delay:calc(.25s + var(--i) * 55ms)}
+#ldr .bar{width:100%;height:1px;background:rgba(255,255,255,.12);overflow:hidden}
+#ldr .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5bbcf8,#fff,#d0262d);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .25s linear}
+#ldr .row{display:flex;justify-content:space-between;width:100%;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#6c7681}
+#ldr.out{opacity:0;pointer-events:none}
+@keyframes ldrUp{to{transform:none;opacity:1}}
+#px{position:fixed;inset:0;z-index:299;pointer-events:none;width:100vw;height:100vh}
+html.no-ldr #ldr,html.no-ldr #px{display:none}
+
+/* ===== home ===== */
+.x8 section{position:relative}
+.sec{padding:clamp(90px,12vw,170px) 0}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:clamp(36px,4vw,56px);flex-wrap:wrap}
+.sec-hd h2{max-width:16ch}
+.sec-hd p{max-width:44ch;color:var(--muted);font-size:17px;margin-top:14px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#9fd8ff;margin-bottom:18px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#d0262d;box-shadow:0 0 12px #d0262d}
+.split .ch{display:inline-block;will-change:transform}
+.split .w{display:inline-block;white-space:nowrap}
+
+/* 3D stage */
+.stage8{height:620vh;background:#050608}
+.stage-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#garage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.stage-fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+html.no3d .stage-fb{opacity:.75}
+html.no3d #garage{display:none}
+.stage-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 55%,transparent 45%,rgba(5,6,8,.7) 100%),linear-gradient(180deg,rgba(5,6,8,.55),transparent 22%,transparent 70%,rgba(5,6,8,.85))}
+.stage-copy{position:absolute;left:0;right:0;top:clamp(92px,11vh,130px);text-align:center;padding:0 20px;pointer-events:none}
+.stage-copy h1{font-size:clamp(40px,6.2vw,92px);max-width:14ch;margin:0 auto;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.stage-copy .lede{margin:18px auto 0;max-width:46ch;font-size:clamp(15.5px,1.4vw,18px);color:#b9c0c8}
+.stage-cta{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 20px}
+.hold{position:relative;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,15,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-weight:600;font-size:15px;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .3s var(--spring)}
+.hold:active{transform:scale(.97)}
+.hold svg{width:34px;height:34px;transform:rotate(-90deg)}
+.hold circle{fill:none;stroke-width:2.2}
+.hold .tr{stroke:rgba(255,255,255,.16)}
+.hold .pg{stroke:#fff;stroke-dasharray:88;stroke-dashoffset:calc(88 - 88 * var(--h,0));stroke-linecap:round}
+.hold.lit{border-color:rgba(91,188,248,.5)}
+.hold.lit .pg{stroke:#5bbcf8}
+.stop{position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(90px,14vh,140px);width:min(400px,calc(100% - 40px));padding:26px;border-radius:22px;background:rgba(12,14,18,.62);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .5s var(--out),transform .6s var(--out)}
+.stop.r{left:auto;right:clamp(20px,5vw,80px)}
+.stop.on{opacity:1;transform:none;pointer-events:auto}
+.stop .n{font:500 11px var(--mono);letter-spacing:.16em;color:#9fd8ff;text-transform:uppercase}
+.stop h2{font-size:clamp(28px,3vw,40px);margin:10px 0 10px}
+.stop p{color:#b6bdc5;font-size:15px}
+.stop ul{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px}
+.stop li{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#d4d9de}
+.stop .acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hots{position:absolute;inset:0;pointer-events:none}
+.hot{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;pointer-events:auto;text-decoration:none;color:#fff;opacity:0;transition:opacity .4s;will-change:transform}
+.hot.on{opacity:1}
+.hot i{position:relative;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.16),0 0 24px rgba(91,188,248,.9);flex:none;margin-left:-7px}
+.hot i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,255,255,.5);animation:ring 2.2s var(--out) infinite}
+.hot span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(10,12,15,.7);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .45s var(--out)}
+.hot span small{color:#9fd8ff;font-weight:500;margin-left:6px}
+.hot.act span,.hot:hover span,.hot:focus-visible span{opacity:1;transform:none}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.rail{position:absolute;right:clamp(14px,2.2vw,30px);top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.rail button{width:4px;height:22px;border-radius:4px;border:0;background:rgba(255,255,255,.2);padding:0;transition:background .3s,height .4s var(--out)}
+.rail button.on{background:#fff;height:40px}
+.scrollhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:500 10.5px var(--mono);letter-spacing:.2em;color:#6c7681;text-transform:uppercase}
+@media (max-width:760px){
+  .stop{left:14px;right:14px;width:auto;bottom:86px;padding:20px}
+  .stop.r{left:14px;right:14px}
+  .stop h2{font-size:26px}
+  .stop p{font-size:14px}
+  .stop ul{margin:12px 0 14px}
+  .rail{display:none}
+  .hot span{display:none}
+  .stage-cta{bottom:104px}
+}
+
+/* picture tunnel */
+.tunnel{padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,110px);overflow:hidden;background:radial-gradient(60% 50% at 50% 60%,#0f1319,transparent)}
+.tun-vp{position:relative;height:clamp(380px,48vw,560px);perspective:1200px;perspective-origin:50% 50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.tun-vp:active{cursor:grabbing}
+.tun-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tcard{position:absolute;left:calc(var(--cw) / -2);top:calc(var(--ch) / -2);width:var(--cw);height:var(--ch);border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);text-decoration:none;color:#fff}
+.tcard img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.tcard figcaption{position:absolute;left:12px;right:12px;bottom:12px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.tcard figcaption small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#cfd6dd;align-self:end}
+.tcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7))}
+.tcard figcaption{z-index:1}
+.tun-ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;color:var(--faint);font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.tun-ctl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;transition:background .25s,transform .3s var(--spring)}
+.tun-ctl button:hover{background:rgba(255,255,255,.08)}
+.tun-ctl button:active{transform:scale(.92)}
+.tun-ctl svg{width:16px;height:16px}
+
+/* product grid */
+.ptabs8{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.ptabs8 button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:#c9ced4;font-size:14px;font-weight:550;transition:background .25s,color .25s,transform .3s var(--spring)}
+.ptabs8 button[aria-selected=true]{background:#f2f3f5;color:#0a0b0d;border-color:#f2f3f5}
+.ptabs8 button:active{transform:scale(.95)}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1000px){.grid8{grid-template-columns:repeat(2,1fr);gap:12px}}
+.grid8 .prod{transition:transform .5s var(--out),border-color .3s,box-shadow .5s;transform-style:preserve-3d}
+.grid8 .prod:hover{border-color:rgba(255,255,255,.22);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.sec-foot{display:flex;justify-content:center;margin-top:40px}
+
+/* micro-interactions */
+[data-tilt]{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .6s var(--out)}
+[data-tilt].tilting{transition:transform .12s linear}
+.glare{position:relative;isolation:isolate}
+.glare::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 60%);opacity:0;transition:opacity .4s}
+.glare:hover::before{opacity:1}
+.press{transition:transform .35s var(--spring)}
+.press:active{transform:scale(.96)}
+.pop{animation:pop .5s var(--spring)}
+@keyframes pop{40%{transform:scale(1.18)}}
+
+/* stacked build deck */
+.deck-sec{overflow:hidden}
+.deck-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+@media (max-width:900px){.deck-wrap{grid-template-columns:1fr}}
+.deck{position:relative;height:clamp(380px,42vw,520px);perspective:1400px}
+.dcard{position:absolute;left:50%;top:50%;width:clamp(210px,22vw,300px);aspect-ratio:3/4;margin:0;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;background:#111;box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);transform:translate(-50%,-50%) translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--r,0deg)) scale(var(--s,1));transition:transform .8s var(--out),box-shadow .5s;z-index:var(--z,1);will-change:transform}
+.dcard img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--out)}
+.dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
+.dcard .tx{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.dcard .tx small{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9fd8ff}
+.dcard .tx b{display:block;font:650 20px/1.1 var(--disp);letter-spacing:-.02em;margin-top:6px}
+.dcard .tx span{font-size:12.5px;color:#c3c9cf}
+.dcard:hover img{transform:scale(1.06)}
+.dcard:hover{box-shadow:0 50px 90px -30px rgba(0,0,0,1),0 0 0 1px rgba(255,255,255,.3)}
+.deck-side .lede{margin:18px 0 26px}
+.deck-list{display:grid;gap:2px;margin:26px 0}
+.deck-list a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .4s var(--out),color .3s;color:#c9ced4}
+.deck-list a:hover,.deck-list a.on{padding-left:14px;color:#fff}
+.deck-list b{font:600 19px var(--disp);letter-spacing:-.02em}
+.deck-list span{font:500 11px var(--mono);color:var(--faint);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+
+/* services + sphere */
+.svc8{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+@media (max-width:900px){.svc8{grid-template-columns:1fr}}
+.sph-wrap{position:sticky;top:calc(var(--hd) + 20px);aspect-ratio:1;max-height:76vh;margin-inline:auto;width:100%}
+#sphere{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#sphere:active{cursor:grabbing}
+.sph-wrap .mono{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.sph-fb{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(91,188,248,.35),transparent 60%),radial-gradient(circle,rgba(91,188,248,.12),transparent 70%);display:none}
+html.no3d .sph-fb{display:block}
+.svc-list{counter-reset:s}
+.svc-list a{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;padding:22px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .35s,padding .45s var(--out)}
+.svc-list a:first-child{border-top:1px solid var(--line)}
+.svc-list a::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:500 12px var(--mono);color:var(--faint)}
+.svc-list a:hover,.svc-list a:focus-visible{background:linear-gradient(90deg,rgba(91,188,248,.08),transparent);padding-left:16px}
+.svc-list h3{font-size:clamp(19px,1.7vw,24px)}
+.svc-list p{grid-column:2;color:var(--muted);font-size:14.5px;margin-top:6px;max-width:52ch}
+.svc-list svg{width:18px;height:18px;color:var(--faint);transition:transform .4s var(--out),color .3s}
+.svc-list a:hover svg{transform:translateX(4px) rotate(-45deg);color:#fff}
+
+/* how it works */
+.how{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:center}
+@media (max-width:900px){.how{grid-template-columns:1fr}}
+.acc button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:24px 4px;color:#7d8791}
+.acc button:last-of-type{border-bottom:1px solid var(--line)}
+.acc button b{display:flex;gap:14px;align-items:baseline;font:650 clamp(22px,2vw,28px)/1.1 var(--disp);letter-spacing:-.025em;transition:color .3s}
+.acc button b small{font:500 12px var(--mono);color:var(--faint)}
+.acc button p{max-height:0;overflow:hidden;opacity:0;color:var(--muted);font-size:15.5px;margin-top:0;transition:max-height .6s var(--out),opacity .4s,margin .4s;max-width:46ch}
+.acc button i{display:block;height:2px;background:rgba(255,255,255,.08);margin-top:18px;border-radius:2px;overflow:hidden;opacity:0}
+.acc button i::after{content:"";display:block;height:100%;width:100%;background:linear-gradient(90deg,#5bbcf8,#fff);transform-origin:left;transform:scaleX(0)}
+.acc button[aria-expanded=true]{color:#fff}
+.acc button[aria-expanded=true] p{max-height:120px;opacity:1;margin-top:12px}
+.acc button[aria-expanded=true] i{opacity:1}
+.acc button[aria-expanded=true] i::after{animation:accbar 6s linear forwards}
+.acc.paused button i::after{animation-play-state:paused}
+@keyframes accbar{to{transform:scaleX(1)}}
+.mock{position:relative;aspect-ratio:5/4;border-radius:26px;background:linear-gradient(160deg,#14181e,#0b0d10);border:1px solid var(--line2);overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.9)}
+.mock .pane{position:absolute;inset:0;padding:clamp(18px,3vw,34px);display:grid;align-content:center;gap:12px;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s,transform .7s var(--out);pointer-events:none}
+.mock .pane.on{opacity:1;transform:none}
+.mk-search{display:flex;gap:10px;align-items:center;height:48px;padding:0 16px;border-radius:14px;background:#1b2027;border:1px solid var(--line2);color:#cfd5db;font-size:15px}
+.mk-search svg{width:18px;height:18px;color:var(--faint)}
+.mk-search .cur{width:1.5px;height:20px;background:#5bbcf8;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.mk-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px;opacity:0;transform:translateY(8px)}
+.pane.on .mk-row{animation:rowIn .6s var(--out) forwards;animation-delay:calc(.2s + var(--i) * .12s)}
+@keyframes rowIn{to{opacity:1;transform:none}}
+.mk-row img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.mk-row small{display:block;color:var(--faint);font-size:12px}
+.mk-row b{font-weight:600}
+.mk-row .pr{font:500 13px var(--mono);color:#fff}
+.bub{max-width:80%;padding:12px 15px;border-radius:18px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(10px) scale(.96)}
+.bub.me{justify-self:end;background:#1f6f4a;border-bottom-right-radius:6px}
+.bub.them{background:#1b2027;border:1px solid var(--line2);border-bottom-left-radius:6px}
+.pane.on .bub{animation:rowIn .55s var(--spring) forwards;animation-delay:calc(.25s + var(--i) * .55s)}
+.mk-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mk-cal span{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:500 13px var(--mono);background:rgba(255,255,255,.03);color:#8a939d}
+.mk-cal span.av{color:#fff;border:1px solid var(--line2)}
+.mk-cal span.pick{background:#f2f3f5;color:#0a0b0d}
+.mk-slot{display:flex;gap:8px;flex-wrap:wrap}
+.mk-slot span{padding:8px 12px;border-radius:999px;border:1px solid var(--line2);font-size:13px}
+.mk-slot span.pick{background:#d0262d;border-color:#d0262d}
+.mk-ok{display:flex;align-items:center;gap:10px;font-weight:600;color:#7fe0a8;font-size:15px}
+.mk-ok i{width:22px;height:22px;border-radius:50%;background:#1f6f4a;display:grid;place-items:center}
+
+/* parallax band */
+.plx{height:clamp(640px,120vh,1100px);overflow:hidden;display:grid;place-items:center;background:#050608}
+.plx-bg{position:absolute;inset:-18% 0;background:center/cover no-repeat;filter:saturate(.9) brightness(.55);will-change:transform}
+.plx-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 50%,transparent,rgba(5,6,8,.9)),linear-gradient(180deg,#050608,transparent 25%,transparent 75%,#050608)}
+.plx-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(90px,19vw,300px)/.8 var(--disp);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);white-space:nowrap;will-change:transform;pointer-events:none}
+.plx-mid{position:relative;z-index:2;text-align:center;padding:0 20px;max-width:900px}
+.plx-mid h2{font-size:clamp(38px,6vw,88px)}
+.plx-mid p{color:#c3c9cf;margin:20px auto 30px;max-width:44ch;font-size:17px}
+.fl{position:absolute;z-index:3;border-radius:18px;background:rgba(14,16,20,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);padding:14px;font-size:13.5px;will-change:transform}
+.fl img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
+.fl small{display:block;color:var(--faint);font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.fl b{font-weight:600}
+.fl1{left:6%;top:16%;width:200px}
+.fl2{right:7%;top:20%;width:220px}
+.fl3{left:10%;bottom:14%;width:230px}
+.fl4{right:9%;bottom:16%;width:190px}
+.fl .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fcf7a;margin-right:8px;box-shadow:0 0 10px #3fcf7a}
+@media (max-width:900px){.fl1{left:-30px;top:8%;width:150px}.fl2{right:-30px;top:12%;width:160px}.fl3{left:-20px;bottom:7%;width:170px}.fl4{right:-24px;bottom:9%;width:150px}.fl{font-size:12px;padding:10px}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(200px,auto);gap:14px}
+.bx{position:relative;border-radius:24px;background:linear-gradient(160deg,#12161b,#0c0e11);border:1px solid var(--line);padding:26px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.bx h3{font-size:22px}
+.bx p{color:var(--muted);font-size:14.5px}
+.bx .big{font:750 clamp(56px,6vw,92px)/.9 var(--disp);letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#7f8a96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-a{grid-column:span 2}.b-b{grid-column:span 2}.b-c{grid-column:span 2;grid-row:span 2}.b-d{grid-column:span 3}.b-e{grid-column:span 1}.b-f{grid-column:span 4}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.b-a,.b-b,.b-e{grid-column:span 1}.b-c,.b-d,.b-f{grid-column:span 2}.b-c{grid-row:auto}}
+.b-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform 1.2s var(--out)}
+.b-c:hover img{transform:scale(1.05)}
+.b-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.85))}
+.b-c>*:not(img){position:relative;z-index:1}
+.eq{display:flex;align-items:flex-end;gap:4px;height:70px}
+.eq i{flex:1;border-radius:3px;background:linear-gradient(180deg,#5bbcf8,#1a4d6e);height:30%;animation:eq 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -90ms)}
+@keyframes eq{to{height:var(--h,90%)}}
+.dipsw{display:flex;gap:8px}
+.dipsw button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);transition:transform .35s var(--spring),box-shadow .3s}
+.dipsw button[aria-pressed=true]{box-shadow:0 0 0 2px #fff;transform:translateY(-3px)}
+.diptile{position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:40px;transform:rotate(18deg);opacity:.9;box-shadow:inset 0 0 40px rgba(0,0,0,.6);transition:background .5s}
+.open8{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.open8::before{content:"";width:9px;height:9px;border-radius:50%;background:#d0262d}
+.open8.yes::before{background:#3fcf7a;box-shadow:0 0 12px #3fcf7a}
+.hp{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.hp img{width:120px;height:120px;border-radius:16px;object-fit:cover}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq div{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{font:650 clamp(20px,2.2vw,30px) var(--disp);letter-spacing:-.02em;color:#6c7681;white-space:nowrap;transition:color .3s}
+.mq span:hover{color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* closing CTA */
+.cta8{text-align:center;padding:clamp(110px,14vw,190px) 0 clamp(80px,9vw,120px)}
+.cta8 h2{font-size:clamp(44px,8vw,120px);max-width:12ch;margin:0 auto}
+.cta8 p{color:var(--muted);margin:22px auto 34px;max-width:46ch;font-size:17px}
+.cta8 .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* footer with horizon */
+footer{position:relative;overflow:hidden;background:#040506!important;border-top:0!important;padding-top:clamp(160px,18vw,260px)!important}
+footer::before{content:"";position:absolute;left:50%;top:0;width:180%;aspect-ratio:2.2/1;transform:translate(-50%,-78%);border-radius:50%;background:#040506;box-shadow:0 -2px 0 rgba(255,255,255,.55),0 -14px 60px rgba(91,188,248,.55),0 -40px 160px rgba(208,38,45,.35),0 -80px 220px rgba(91,188,248,.18);pointer-events:none}
+footer::after{content:"";position:absolute;left:50%;top:0;width:60%;height:200px;transform:translate(-50%,-55%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.22),transparent 70%);filter:blur(20px);pointer-events:none}
+footer .wrap{position:relative;z-index:1}
+.ft-word{font:800 clamp(64px,15vw,230px)/.8 var(--disp);letter-spacing:-.06em;text-align:center;margin-top:60px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+
+/* other views: lift them to the v8 look */
+.view:not(#v-home) h1{font-size:clamp(40px,6vw,84px)}
+.prod,.bcard,.sv{border-radius:var(--r)}
+
+@media (prefers-reduced-motion: reduce){
+  .dcard,.tcard,[data-tilt],.btn8,.mq div,.eq i,.hot i::after{transition:none!important;animation:none!important}
+  .split .ch{transform:none!important;opacity:1!important}
+}
+.bcard h3,.bnav a b,.bv h3{font:650 18px/1.2 var(--disp)!important;letter-spacing:-.02em!important;text-transform:none!important}
+.mnav>a{font:650 30px/1.25 var(--disp)!important;letter-spacing:-.03em!important;text-transform:none!important}
+.prod h3{font-family:var(--disp);font-weight:600;letter-spacing:-.01em}
+@media (max-width:900px){nav.main{display:none!important}.hd-cta{display:none}}
+.plx-word{-webkit-text-stroke:1px rgba(255,255,255,.14)!important}
+@media (max-width:600px){.stage-cta{flex-wrap:nowrap;gap:8px}.stage-cta .hold{padding-right:14px;font-size:14px}.stage-cta .btn8{padding:0 16px;font-size:14px;height:48px}}
+.stage8{padding:0!important}
+.stage-copy{top:clamp(104px,15vh,160px)!important}
+@media (max-width:600px){.stage-cta .btn8{display:none}}
+@media (min-width:901px){.stage-copy{top:clamp(96px,11vh,120px)!important}.stage-copy h1{font-size:clamp(40px,5.4vw,84px)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="ldr" aria-hidden="true"><div class="in"><img src="assets/img/logo.png" alt="" width="504" height="456"><div class="word"><span style="--i:0">C</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">U</span><span style="--i:5">N</span><span style="--i:6">E</span><span style="--i:7">Z</span></div><div class="bar"><i></i></div><div class="row"><span>Night garage</span><span id="ldrN">000</span></div></div></div>
+<canvas id="px" aria-hidden="true"></canvas>
 
 <header class="top">
   <div class="wrap hd">
@@ -899,6 +1243,7 @@ header.top .brand{transition:opacity .35s}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
       <b id="cartCount" aria-hidden="true">0</b>
     </button>
+    <a class="btn8 lite hd-cta" href="#visit"><span class="roll" data-roll>Book a fitting</span></a>
     <button class="icb menu-btn" id="menuOpen" aria-label="Open menu" aria-controls="mnav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   </div>
 </header>
@@ -914,165 +1259,140 @@ header.top .brand{transition:opacity .35s}
 </nav>
 
 <main id="main" tabindex="-1">
-<div class="view" id="v-home">
-  <section class="hx">
-    <div class="hx-bg" aria-hidden="true"><i class="hx-spot"></i></div>
-    <div class="hx-dark" aria-hidden="true"></div>
-    <div class="wrap hx-in">
-      <div class="hx-logo"><i aria-hidden="true"></i><img src="assets/img/logo.png" alt="Cartunez" width="504" height="456" fetchpriority="high"></div>
-      <p class="eyebrow">Accessories <span>·</span> Customisation <span>·</span> Fitting</p>
-      <h1 tabindex="-1">Get your car rolling <em>in style.</em></h1>
-      <p class="lede">Audio, lighting, interiors and body kits, chosen with you and fitted by hand in our own shop.</p>
-      <div class="cta"><a class="btn-go" href="#shop"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></i>Explore the shop</a><a class="btn ghost" href="#builds">See the builds</a></div>
-    </div>
-    <div class="hx-car" aria-hidden="true">
-      <img src="assets/img/hero-halo.jpg" srcset="assets/img/hero-halo-1200.jpg 1200w, assets/img/hero-halo.jpg 2400w" sizes="(max-width:720px) 170vw, 100vw" alt="" width="2400" height="1350">
-      <i class="halo l"></i><i class="halo r"></i><i class="hx-sweep"></i><i class="hx-floor"></i>
-    </div>
-    <div class="wrap hx-dock-wrap">
-      <nav class="hx-dock glass" aria-label="Quick links">
-        <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span><b>82</b> parts</span></a>
-        <a href="#builds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 10l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg><span><b>4</b> builds</span></a>
-        <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>11+</b> years</span></a>
-        <a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Visit</span></a>
-      </nav>
+<div class="view x8" id="v-home">
+  <section class="stage8" id="stage8" aria-label="Cartunez night garage">
+    <div class="stage-sticky">
+      <canvas id="garage" role="img" aria-label="An original 3D concept car in a dark studio. Scroll to move around it."></canvas>
+      <img class="stage-fb" src="assets/img/hero-halo.jpg" alt="" width="2400" height="1350">
+      <div class="stage-vig"></div>
+      <div class="hots" id="hots"></div>
+      <div class="stage-copy" id="stCopy">
+        <div class="eyebrow">Cartunez · S.P. Road, Secunderabad</div>
+        <h1 class="split" data-split>Get your car rolling in style.</h1>
+        <p class="lede">Audio, lighting, interiors, body kits and cameras, fitted in our garage. Scroll around the car to see what we do.</p>
+      </div>
+      <div class="stage-cta" id="stCta">
+        <button class="hold" id="holdBtn" type="button" aria-label="Hold to switch on the lights"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="tr" cx="16" cy="16" r="14"/><circle class="pg" cx="16" cy="16" r="14"/></svg><span id="holdTx">Hold to light it up</span></button>
+        <a class="btn8 lite mag" href="#shop"><span class="roll" data-roll>Shop 82 parts</span></a>
+      </div>
+      <article class="stop" data-stop="1"><div class="n">01 / Lighting</div><h2>Light it your way.</h2><p>Fog and auxiliary lamps, DRL grilles, LED bulbs, ambient cabin light and underbody glow.</p><ul><li>Fog lights</li><li>Tail lights</li><li>Ambient</li><li>LED bulbs</li></ul><div class="acts"><a class="btn8 lite press" href="#shop-lighting">Shop lighting <b data-c="lighting"></b></a><a class="tlink" href="#build-thar">See the Thar build</a></div></article>
+      <article class="stop r" data-stop="2"><div class="n">02 / Exterior</div><h2>Body kits and conversions.</h2><p>Spoilers, grilles, bumpers, cladding and full facelift conversions, colour-matched and aligned.</p><ul><li>Spoilers</li><li>Grilles</li><li>Bumpers</li><li>Cladding</li></ul><div class="acts"><a class="btn8 lite press" href="#shop-exterior">Shop exterior <b data-c="exterior"></b></a><a class="tlink" href="#build-sclass">See the S-Class conversion</a></div></article>
+      <article class="stop" data-stop="3"><div class="n">03 / Sound lab and cabin</div><h2>Hear it. Feel it.</h2><p>Head units, speakers, amps, subwoofers and DSP, with damping. Seat covers, steering wheels and hydro-dipped trims inside.</p><ul><li>Stereos</li><li>Speakers</li><li>Subs</li><li>Seat covers</li><li>Hydro dip</li></ul><div class="acts"><a class="btn8 lite press" href="#shop-audio">Shop audio <b data-c="audio"></b></a><a class="tlink" href="#shop-interior">Interior parts</a></div></article>
+      <article class="stop r" data-stop="4"><div class="n">04 / Cameras</div><h2>See every angle.</h2><p>Dash cameras, reverse cameras and 360° systems, wired in so your screen shows them.</p><ul><li>Dash cams</li><li>Reverse</li><li>360°</li></ul><div class="acts"><a class="btn8 lite press" href="#shop-cameras">Shop cameras <b data-c="cameras"></b></a><a class="tlink" href="#builds">All builds</a></div></article>
+      <article class="stop" data-stop="5"><div class="n">05 / Visit</div><h2>Bring it to S.P. Road.</h2><p>Shop No. 12 and 13, Veer Hanuman Temple, S.P. Road, Secunderabad. <span class="open8" data-open><span></span></span></p><div class="acts" style="margin-top:18px"><a class="btn8 red press" href="https://wa.me/919949695030" target="_blank" rel="noopener">WhatsApp the shop</a><a class="tlink" href="#visit">Hours and map</a></div></article>
+      <nav class="rail" id="rail" aria-label="Car stops"></nav>
+      <div class="scrollhint" id="scrollHint">Scroll</div>
     </div>
   </section>
 
-  <section class="spot">
-    <div class="wrap spot-grid">
-      <div class="spot-copy reveal">
-        <p class="eyebrow">Latest build <span>·</span> August 2026</p>
-        <h2 class="big">Thar <em>Redefined</em></h2>
-        <p>A night-ready Thar with lighting inside and out, a new face and a music upgrade. Tap a pin to see each part, then shop the same parts.</p>
-        <ul class="spot-list">
-          <li><b>01</b>Auxiliary lights</li>
-          <li><b>02</b>Underbody red lighting</li>
-          <li><b>03</b>Full-car ambient lighting</li>
-          <li><b>+4</b>Grille with DRLs, smoked tails, vents, audio</li>
-        </ul>
-        <a class="btn-go" href="#build-thar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></i>Open the build</a>
-      </div>
-      <div class="spot-stage">
-        <div class="shot spot-shot" id="heroShot"><img src="assets/img/thar-night.jpg" alt="Black Mahindra Thar at night with an amber auxiliary light and red underbody glow" width="674" height="1110" loading="lazy"><i class="flare" aria-hidden="true"></i><i class="underglow" aria-hidden="true"></i><div class="sweep" aria-hidden="true"></div></div>
-      </div>
+  <section class="tunnel" aria-labelledby="tunH">
+    <div class="wrap sec-hd" style="margin-bottom:10px">
+      <div><div class="eyebrow">From the garage</div><h2 id="tunH" class="split" data-split>The work, up close.</h2></div>
+      <p>Builds from our Instagram and close-ups of the kind of parts we fit. Drag, swipe or use the arrow keys.</p>
     </div>
+    <div class="tun-vp" id="tunVp" tabindex="0" role="region" aria-label="Picture tunnel. Use left and right arrow keys to turn it." aria-roledescription="carousel"><div class="tun-ring" id="tunRing"></div></div>
+    <div class="tun-ctl"><button id="tunPrev" aria-label="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="tunPause" aria-label="Pause the picture tunnel" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button><button id="tunNext" aria-label="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
   </section>
 
-  <section class="intro">
+  <section class="sec" aria-labelledby="shopH" style="padding-top:clamp(60px,8vw,110px)">
     <div class="wrap">
-      <div class="intro-hd reveal">
-        <h2 class="big">Parts you can buy. <em>Builds you can see.</em></h2>
-        <p>Every part here is one we fit in our own shop, and every build shows the parts that went into it.</p>
+      <div class="sec-hd"><div><div class="eyebrow">Shop</div><h2 id="shopH" class="split" data-split>Parts we stock and fit.</h2></div><p>Prices from our listing. Add to cart and we confirm fit, stock and a fitting slot on WhatsApp.</p></div>
+      <div class="ptabs8" role="tablist" aria-label="Part groups" id="ptabs8"></div>
+      <div class="grid8" id="grid8"></div>
+      <div class="sec-foot"><a class="btn8 mag" href="#shop"><span class="roll" data-roll>Explore all 82 parts</span></a></div>
+    </div>
+  </section>
+
+  <section class="sec deck-sec" aria-labelledby="deckH">
+    <div class="wrap deck-wrap">
+      <div class="deck" id="deck" aria-label="Recent builds"></div>
+      <div class="deck-side">
+        <div class="eyebrow">Builds</div>
+        <h2 id="deckH" class="split" data-split>Every build is a parts list.</h2>
+        <p class="lede">Open a build to see what went into it, then add the same parts to your cart.</p>
+        <div class="deck-list" id="deckList"></div>
+        <a class="tlink" href="#builds">All builds <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
       </div>
-      <div class="feat reveal">
-        <a class="fc" href="#shop-audio"><img src="assets/img/mood-audio.jpg" alt="" loading="lazy" width="900" height="675"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="14" r="1.2"/><circle cx="12" cy="7" r="1.2"/></svg></span><div><h3>Audio</h3><p><b data-count="audio"></b> parts, plus damping and DSP tuning</p></div><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></i></a>
-        <a class="fc" href="#shop-lighting"><img src="assets/img/mood-lighting.jpg" alt="" loading="lazy" width="900" height="675"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 5c-4 0-7 3-7 7s3 7 7 7z"/><path d="M17 8h4M17 12h4M17 16h4"/></svg></span><div><h3>Lighting</h3><p><b data-count="lighting"></b> parts, from fog lamps to ambient kits</p></div><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></i></a>
-        <a class="fc" href="#shop-interior"><img src="assets/img/mood-interior.jpg" alt="" loading="lazy" width="900" height="675"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 3h5l-1 10h5l2 6H7l-1-6z"/><path d="M8 21h10"/></svg></span><div><h3>Interior</h3><p><b data-count="interior"></b> parts, plus seat covers made to order</p></div><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></i></a>
-        <a class="fc" href="#shop-exterior"><img src="assets/img/mood-exterior.jpg" alt="" loading="lazy" width="900" height="675"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 15l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 10l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/><path d="M6 12h12"/></svg></span><div><h3>Exterior</h3><p><b data-count="exterior"></b> parts, up to full facelift kits</p></div><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></i></a>
+    </div>
+  </section>
+
+  <section class="sec" id="sound" aria-labelledby="svcH" style="padding-top:40px">
+    <div class="wrap svc8">
+      <div>
+        <div class="eyebrow">What we fit</div>
+        <h2 id="svcH" class="split" data-split>More than a modification.</h2>
+        <p class="lede" style="margin:16px 0 34px">It's your identity. Eight things we do in the garage, from the sound lab to hydro dipping.</p>
+        <div class="svc-list" id="svcList"></div>
       </div>
+      <div class="sph-wrap"><canvas id="sphere" aria-label="Interactive particle sphere. Drag to spin it." role="img"></canvas><div class="sph-fb"></div><div class="mono">Drag to spin</div></div>
     </div>
   </section>
 
-  <section class="band" aria-label="Plan a visit">
-    <div class="band-media"><img src="assets/img/mood-garage.jpg" alt="" loading="lazy" width="1920" height="992"><i class="band-hl l" aria-hidden="true"></i><i class="band-hl r" aria-hidden="true"></i></div>
-    <div class="wrap band-copy reveal">
-      <p class="eyebrow">S.P. Road, Secunderabad</p>
-      <h2 class="big">Your car, <em>under our lights</em></h2>
-      <p>Bring it in for a fitting and leave with the parts on, wired and tested.</p>
-      <a class="btn-go" href="#visit"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Plan a visit</span></a>
-    </div>
-  </section>
-
-  <section class="dial">
-    <div class="wrap">
-      <div class="dial-hd reveal"><p class="eyebrow">What we fit</p><h2 class="big">From one part <em>to the whole car</em></h2></div>
-      <div class="dial-wrap reveal"><svg class="dial-svg" viewBox="0 50 1200 360" role="group" aria-label="What we fit"><path class="dline" d="M1154.1 69.2A900 900 0 0 1 45.9 69.2"/><a href="#shop-audio"><path d="M237.5 334.8A1040 1040 0 0 1 18.4 222.2L96.7 106.1A900 900 0 0 0 286.3 203.6Z"/><text class="dl1" transform="translate(153.9 228.1) rotate(27.20)">AUDIO</text><text class="dl2" transform="translate(153.9 228.1) rotate(27.20)" dy="26">AND DSP</text></a><text class="dn" transform="translate(204.2 130.2) rotate(27.20)">01</text><circle class="dd" cx="188.6" cy="160.5" r="5"/><a href="#shop-lighting"><path d="M476.9 392.7A1040 1040 0 0 1 237.5 334.8L286.3 203.6A900 900 0 0 0 493.4 253.7Z"/><text class="dl1" transform="translate(370.5 308.6) rotate(13.60)">LIGHTING</text><text class="dl2" transform="translate(370.5 308.6) rotate(13.60)" dy="26">INSIDE AND OUT</text></a><text class="dn" transform="translate(396.4 201.7) rotate(13.60)">02</text><circle class="dd" cx="388.4" cy="234.8" r="5"/><a href="#services" class="hot"><path d="M723.1 392.7A1040 1040 0 0 1 476.9 392.7L493.4 253.7A900 900 0 0 0 706.6 253.7Z"/><text class="dl1" transform="translate(600.0 336.0) rotate(0.00)">INTERIORS</text><text class="dl2" transform="translate(600.0 336.0) rotate(0.00)" dy="26">AND HYDRO DIP</text></a><text class="dn" transform="translate(600.0 226.0) rotate(0.00)">03</text><circle class="dd" cx="600.0" cy="260.0" r="5"/><a href="#shop-exterior"><path d="M962.5 334.8A1040 1040 0 0 1 723.1 392.7L706.6 253.7A900 900 0 0 0 913.7 203.6Z"/><text class="dl1" transform="translate(829.5 308.6) rotate(-13.60)">BODY KITS</text><text class="dl2" transform="translate(829.5 308.6) rotate(-13.60)" dy="26">AND CONVERSIONS</text></a><text class="dn" transform="translate(803.6 201.7) rotate(-13.60)">04</text><circle class="dd" cx="811.6" cy="234.8" r="5"/><a href="#build-figo"><path d="M1181.6 222.2A1040 1040 0 0 1 962.5 334.8L913.7 203.6A900 900 0 0 0 1103.3 106.1Z"/><text class="dl1" transform="translate(1046.1 228.1) rotate(-27.20)">SOUND</text><text class="dl2" transform="translate(1046.1 228.1) rotate(-27.20)" dy="26">DAMPING</text></a><text class="dn" transform="translate(995.8 130.2) rotate(-27.20)">05</text><circle class="dd" cx="1011.4" cy="160.5" r="5"/></svg></div>
-      <ol class="dial-list">
-        <li><a href="#shop-audio"><b>01</b>Audio and DSP</a></li>
-        <li><a href="#shop-lighting"><b>02</b>Lighting inside and out</a></li>
-        <li><a href="#services"><b>03</b>Interiors and hydro dip</a></li>
-        <li><a href="#shop-exterior"><b>04</b>Body kits and conversions</a></li>
-        <li><a href="#build-figo"><b>05</b>Sound damping</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sel">
-    <div class="wrap">
-      <div class="hd-row reveal"><h2 class="bar">Select <span>your car by</span></h2>
-        <div class="ptabs" role="tablist" aria-label="Browse by">
-          <button role="tab" id="tabModels" aria-selected="true" aria-controls="selGrid" data-tab="models">Model</button>
-          <button role="tab" id="tabCats" aria-selected="false" aria-controls="selGrid" data-tab="cats">Part</button>
+  <section class="sec" aria-labelledby="howH" style="padding-top:40px">
+    <div class="wrap how">
+      <div>
+        <div class="eyebrow">How it works</div>
+        <h2 id="howH" class="split" data-split>Three steps to a fitted car.</h2>
+        <div class="acc" id="acc" style="margin-top:34px">
+          <button aria-expanded="true" data-i="0"><b><small>01</small>Pick your parts</b><p>Browse by part or by your car, and add what you like to the cart. Nothing is paid on this site.</p><i></i></button>
+          <button aria-expanded="false" data-i="1"><b><small>02</small>Check fit on WhatsApp</b><p>Send the cart on WhatsApp. We confirm it fits your model, the stock and the price.</p><i></i></button>
+          <button aria-expanded="false" data-i="2"><b><small>03</small>Book the fitting</b><p>Pick a slot and drive in to S.P. Road. Body kits and interiors get an itemised quote first.</p><i></i></button>
         </div>
       </div>
-      <div class="selgrid reveal" id="selGrid" role="tabpanel" aria-labelledby="tabModels"></div>
-    </div>
-  </section>
-  <div class="ruler" aria-hidden="true"></div>
-
-  <section class="bsec">
-    <div class="wrap">
-      <div class="hd-row reveal"><h2 class="bar">Builds <span>with the parts list</span></h2><a class="btn ghost sm" href="#builds">All builds</a></div>
-      <div class="bgrid reveal" id="homeBuilds"></div>
-    </div>
-  </section>
-
-  <section class="psec">
-    <div class="wrap">
-      <div class="hd-row reveal"><h2 class="bar">From <span>the parts room</span></h2>
-        <div class="ptabs" role="tablist" aria-label="Parts">
-          <button role="tab" aria-selected="true" aria-controls="homeParts" data-ptab="pop">Popular</button>
-          <button role="tab" aria-selected="false" aria-controls="homeParts" data-ptab="audio">Audio</button>
-          <button role="tab" aria-selected="false" aria-controls="homeParts" data-ptab="lighting">Lighting</button>
+      <div class="mock" id="mock" aria-hidden="true">
+        <div class="pane on" id="mk0"></div>
+        <div class="pane" id="mk1">
+          <div class="bub me" style="--i:0">Hi! Will the Pioneer stereo and the reverse camera fit my 2022 Creta?</div>
+          <div class="bub them" style="--i:1">Yes, both fit. We use the right fascia so your steering controls keep working.</div>
+          <div class="bub them" style="--i:2">In stock. Want a slot this week?</div>
+        </div>
+        <div class="pane" id="mk2">
+          <div class="mono">Pick a day</div>
+          <div class="mk-cal" id="mkCal"></div>
+          <div class="mk-slot"><span>11:30 AM</span><span class="pick">2:00 PM</span><span>5:30 PM</span></div>
+          <div class="mk-ok"><i>✓</i>Slot held. See you at S.P. Road.</div>
         </div>
       </div>
-      <div class="grid four reveal" id="homeParts" role="tabpanel"></div>
     </div>
   </section>
 
-  <section id="sound">
-    <div class="wrap lab">
-      <div class="woofer reveal" id="woofer"><div class="css"></div></div>
-      <div class="reveal">
-        <p class="eyebrow">Sound lab</p>
-        <h2 class="big">Sound you can feel <em>through the seat</em></h2>
-        <p class="lede" style="margin-top:18px">Head units, speakers, amplifiers, subwoofers and DSP, fitted with proper fascias and wiring so your reverse camera and steering controls keep working.</p>
-        <ul>
-          <li><b>Sound damping</b><span>Two layers inside each door, as on the Figo build.</span></li>
-          <li><b>Amplifiers</b><span>From the Nakamichi 4-channel to Rockford Fosgate.</span></li>
-          <li><b>Subwoofers</b><span>Including JBL's spare-tyre sub that keeps the boot free.</span></li>
-        </ul>
-        <div class="cta"><button class="btn-go" id="bassBtn" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></i><span>Play a bass line</span></button><a class="btn ghost" href="#shop-audio">Shop audio</a></div>
-      </div>
+  <section class="plx" id="plx" aria-labelledby="plxH">
+    <div class="plx-bg" data-speed="-0.25" style="background-image:url(assets/img/mood-garage.jpg)"></div>
+    <div class="plx-word" data-speed="0.18" aria-hidden="true">CARTUNEZ</div>
+    <div class="fl fl1" data-speed="0.55" aria-hidden="true"><img src="assets/img/figo-door.jpg" alt=""><small>Sound lab</small><b>Figo door, damped</b></div>
+    <div class="fl fl2" data-speed="0.8" aria-hidden="true"><small>Today</small><b class="open8" data-open><span></span></b></div>
+    <div class="fl fl3" data-speed="0.4" aria-hidden="true"><img src="assets/img/sclass-detail-2.jpg" alt=""><small>Conversion</small><b>S-Class facelift kit</b></div>
+    <div class="fl fl4" data-speed="0.95" aria-hidden="true"><small>Hydro dip</small><b>Carbon, forged, marble, wood</b></div>
+    <div class="plx-mid">
+      <div class="eyebrow" style="justify-content:center">The garage</div>
+      <h2 id="plxH" class="split" data-split>Your car, done properly.</h2>
+      <p>Fitted by the team on S.P. Road, with the wiring, fascias and adapters your car needs.</p>
+      <a class="btn8 red mag" href="#services"><span class="roll" data-roll>See all services</span></a>
     </div>
   </section>
 
-  <section class="dipsec">
-    <div class="wrap dip">
-      <div class="dip-stage reveal"><div class="trim fin-carbon" id="trim" role="img" aria-label="Interior trim piece in carbon fibre finish"></div></div>
-      <div class="reveal">
-        <p class="eyebrow">Hydro dipping</p>
-        <h2 class="big">New finishes <em>for the trim you touch</em></h2>
-        <p class="lede" style="margin-top:18px">Dashboard trims, consoles, steering trims, door panels, AC vents and gear surrounds, sealed with a waterproof clear coat that resists scratches and fading.</p>
-        <div class="swatches" id="swatches" role="group" aria-label="Finish"></div>
-        <a class="btn ghost" href="#visit" data-ask="Hydro dipping">Ask about hydro dipping</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="visec">
+  <section class="sec" aria-labelledby="bentoH">
     <div class="wrap">
-      <div class="vframe reveal">
-        <div class="vf-copy">
-          <span class="open-now" data-open><i></i><span></span></span>
-          <h2 class="big">Hear it <em>before you buy it</em></h2>
-          <p>Shop No. 12 &amp; 13, Veer Hanuman Temple, S.P. Road, Secunderabad 500003. Interior samples and audio demos in the shop.</p>
-          <div class="cta"><a class="btn-go" href="https://wa.me/919949695030" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></i>WhatsApp the shop</a><a class="btn ghost" href="#visit">Hours and directions</a></div>
-        </div>
-        <a class="vf-media" href="https://www.instagram.com/cartunez_hyd/" target="_blank" rel="noopener"><img src="assets/img/ertiga-build.jpg" alt="" loading="lazy" width="760" height="425"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="vf-lab">Watch the builds on Instagram</span></a>
-        <i class="vf-vents" aria-hidden="true"></i>
+      <div class="sec-hd"><div><div class="eyebrow">Cartunez in numbers</div><h2 id="bentoH" class="split" data-split>Small shop. Big garage energy.</h2></div></div>
+      <div class="bento">
+        <div class="bx b-a glare" data-tilt><div class="mono">Car brands handled</div><div><div class="big" data-num="25">25+</div><p>From hatchbacks to the S-Class.</p></div></div>
+        <a class="bx b-b glare" data-tilt href="#shop"><div class="mono">Parts listed</div><div><div class="big" data-num="82">82</div><p>Across audio, lighting, interior, exterior, cameras and utility.</p></div></a>
+        <a class="bx b-c glare" href="#build-thar"><img src="assets/img/thar-night.jpg" alt="Black Mahindra Thar at night with red underbody glow" loading="lazy"><div class="mono" style="color:#cfd6dd">Latest build</div><div><h3>Thar Redefined</h3><p style="color:#c9ced4">Lighting inside and out, a new face and a music upgrade.</p></div></a>
+        <div class="bx b-d glare"><div class="diptile fin-carbon" id="dipTile"></div><div class="mono">Hydro dipping</div><div><h3>Pick a finish</h3><p>Trims, consoles, door panels and AC vents.</p><div class="dipsw" id="dipSw" style="margin-top:14px"></div></div></div>
+        <div class="bx b-e glare" data-tilt><div class="mono">Sound lab</div><div class="eq" id="eq"></div></div>
+        <a class="bx b-f glare" href="#visit"><div class="mono">Visit</div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><h3>Shop No. 12 and 13, S.P. Road</h3><p>Veer Hanuman Temple, Secunderabad 500003</p><p class="open8" data-open style="margin-top:10px"><span></span></p></div><span class="tlink">Hours and map <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></div></a>
       </div>
+    </div>
+  </section>
+
+  <div class="mq" aria-label="Brands we stock"><div id="mq"></div></div>
+
+  <section class="cta8">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center">Ready when you are</div>
+      <h2 class="split" data-split>Let's build yours.</h2>
+      <p>Send us your car and what you have in mind. We reply on WhatsApp with what fits and what it costs.</p>
+      <div class="acts"><a class="btn8 red mag" href="https://wa.me/919949695030?text=Hi%20Cartunez%2C%20I%27d%20like%20to%20ask%20about%20my%20car." target="_blank" rel="noopener"><span class="roll" data-roll>WhatsApp the shop</span></a><a class="btn8 mag" href="tel:+919949695030"><span class="roll" data-roll>Call +91 99496 95030</span></a></div>
     </div>
   </section>
 </div>
@@ -1214,11 +1534,12 @@ header.top .brand{transition:opacity .35s}
 <footer>
   <div class="wrap">
     <div class="ft">
-      <div><img src="assets/img/logo.png" alt="Cartunez" width="504" height="456"><p style="max-width:30ch">Car accessories and customisation on S.P. Road, Secunderabad.</p><p class="ft-note">Preview. Parts and prices are from cartunez.in in December 2026. Photos in the opening, the category cards, the garage banner and the shop's part pictures are free Unsplash photos used as examples, not Cartunez builds or the exact items. Build photos are from the shop's Instagram.</p></div>
+      <div><img src="assets/img/logo.png" alt="Cartunez" width="504" height="456"><p style="max-width:30ch">Car accessories and customisation on S.P. Road, Secunderabad.</p><p class="ft-note">Preview. Parts and prices are from cartunez.in in December 2026. The 3D car is an original concept model made for this site, not a real vehicle or a Cartunez build. Photos marked as examples and the shop's part pictures are free Unsplash photos, not the exact items. Build photos are from the shop's Instagram; ones marked promo are promotional images. Fonts: Inter, Inter Tight and JetBrains Mono (SIL Open Font License). 3D scene built with three.js (MIT); studio ideas from the Dioramas project (MIT).</p></div>
       <div><h4>Shop</h4><a href="#shop-audio">Audio</a><a href="#shop-lighting">Lighting</a><a href="#shop-interior">Interior</a><a href="#shop-exterior">Exterior</a><a href="#shop-cameras">Cameras</a><a href="#shop-utility">Utility</a></div>
       <div><h4>Cartunez</h4><a href="#builds">Builds</a><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Visit</a></div>
       <div><h4>Contact</h4><a href="tel:+919949695030">+91 99496 95030</a><a href="https://wa.me/919949695030" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:adnan@cartunez.in">adnan@cartunez.in</a><a href="https://www.instagram.com/cartunez_hyd/" target="_blank" rel="noopener">Instagram @cartunez_hyd</a></div>
     </div>
+    <div class="ft-word" aria-hidden="true">CARTUNEZ</div>
     <div class="ft-bottom"><span>Cartunez, Secunderabad, Hyderabad</span><span>Mon to Sat 11 AM to 10 PM, Sun 11:30 AM to 6 PM</span></div>
   </div>
 </footer>
@@ -1586,38 +1907,209 @@ document.addEventListener("click", e => {
   if (ln && ln.getAttribute("href") === (location.hash || "#home") && ln.getAttribute("href") !== "#main") { e.preventDefault(); closeAll(true); route(); }
 });
 
-/* home */
-$$("[data-count]").forEach(el => el.textContent = P.filter(p => p.cat === el.dataset.count).length);
+/* ===== v8 home ===== */
+const fine = matchMedia("(pointer: fine)").matches;
+const isMob = () => innerWidth < 760;
+const html8 = document.documentElement;
+$$("[data-c]").forEach(el => el.textContent = P.filter(p => p.cat === el.dataset.c).length);
 const carCount = {}; P.forEach(p => p.fits.forEach(f => { if (f[0] !== "@") carCount[f] = (carCount[f] || 0) + 1; }));
 const CARS = Object.keys(carCount).sort();
-const topCars = Object.entries(carCount).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8).map(x => x[0]);
-const splitCar = c => { const n = c.startsWith("Maruti Suzuki") ? 2 : 1, w = c.split(" "); return [w.slice(0, n).join(" "), w.slice(n).join(" ")]; };
-const SEL = {
-  models: () => topCars.map(c => { const [mk, md] = splitCar(c); return `<a href="#shop" data-veh="${esc(c)}"><small>${esc(mk)}</small><b>${esc(md)}</b><span>${P.filter(p => fitsCar(p, c)).length} parts fit, ${carCount[c]} made for it</span></a>`; }).join(""),
-  cats: () => CATS.concat([{id:"builds",name:"Builds"},{id:"services",name:"Services"}]).map(c => c.icon ? `<a href="#shop-${c.id}">${ART[c.icon]}<b>${c.name}</b><span>${P.filter(p => p.cat === c.id).length} parts</span></a>` : `<a href="#${c.id}"><small>Cartunez</small><b>${c.name}</b><span>${c.id === "builds" ? B.length + " cars with parts lists" : "Fitted in our shop"}</span></a>`).join("")
-};
-function tabs(sel, attr, fn) { $$(sel + " [role=tab]").forEach(t => t.addEventListener("click", () => { $$(sel + " [role=tab]").forEach(x => x.setAttribute("aria-selected", x === t)); fn(t.dataset[attr]); })); }
-$("#selGrid").innerHTML = SEL.models();
-tabs(".sel .ptabs", "tab", k => { $("#selGrid").innerHTML = SEL[k](); $("#selGrid").setAttribute("aria-labelledby", k === "models" ? "tabModels" : "tabCats"); });
-const POP = ["ct-27378052","ct-87312339","ct-40454371","ct-73077727"];
-const homeParts = k => { const l = k === "pop" ? POP.map(id => byId[id]).filter(Boolean) : P.filter(p => p.cat === k).slice(0, 4); $("#homeParts").innerHTML = l.map(prodCard).join(""); };
-homeParts("pop"); tabs(".psec .ptabs", "ptab", homeParts);
-const bevel = b => `<article class="bv"><div><a class="im" href="#build-${b.id}" tabindex="-1" aria-hidden="true"><img src="assets/img/${b.img}" alt="" loading="lazy" width="${b.w}" height="${b.h}">${b.promo ? `<span class="tag">Promo image</span>` : ""}</a>
-  <div class="tx"><h3><a href="#build-${b.id}">${esc(b.title)}</a><small>${esc(b.intro)}</small></h3>
-  <dl><dt>Car</dt><dd>${esc(b.car)}</dd><dt>Fitted</dt><dd>${b.parts.length} parts</dd><dt>When</dt><dd>${esc(b.when)}</dd></dl>
-  <div class="acts"><a class="btn ghost" href="#build-${b.id}">View build</a>${b.shop.length ? `<button class="btn" data-addall="${b.id}">Add ${b.shop.length} parts to cart</button>` : `<a class="btn" href="#visit" data-ask="Conversion kits">Ask for a quote</a>`}</div></div></div></article>`;
-$("#homeBuilds").innerHTML = B.map(bevel).join("");
 $("#allBuilds").innerHTML = buildGrid();
 const svcHTML = SERVICES.map(s => `<div class="sv">${SVC_ICON[s.i]}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.b ? `<a class="link" href="#build-${s.b}">See the ${esc(bById[s.b].car.split(" ").pop())} build ${ARROW}</a>` : `<a class="link" href="${s.link}">${esc(s.ll)} ${ARROW}</a>`}</div>`).join("");
 $("#svcGrid2").innerHTML = svcHTML;
-B[0].parts.forEach((p, i) => { if (p.x != null) $("#heroShot").insertAdjacentHTML("beforeend", `<a class="pin" href="#build-thar" style="left:${p.x}%;top:${p.y}%" aria-label="Part ${i + 1}: ${esc(p.n)}">${i + 1}</a>`); });
-const FIN = [["carbon","Carbon fibre"],["forged","Forged carbon"],["marble","Marble"],["wood","Wood grain"]];
-$("#swatches").innerHTML = FIN.map(([k, l], i) => `<button class="sw" data-fin="${k}" aria-pressed="${i === 0}"><i class="fin-${k}"></i>${l}</button>`).join("");
-$("#swatches").addEventListener("click", e => { const b = e.target.closest("[data-fin]"); if (!b) return;
-  $$("#swatches .sw").forEach(x => x.setAttribute("aria-pressed", x === b));
-  $("#trim").className = "trim fin-" + b.dataset.fin; $("#trim").setAttribute("aria-label", "Interior trim piece in " + b.textContent.toLowerCase() + " finish"); });
-$("#brandWall").innerHTML = [...new Set(P.map(p => p.brand).filter(Boolean).concat(["Pioneer","Rockford Fosgate","JOYING","M-TEK"]))].sort((a, b) => a.localeCompare(b)).map(b => `<span>${esc(b)}</span>`).join("");
+const BRANDS = [...new Set(P.map(p => p.brand).filter(Boolean).concat(["Pioneer","Rockford Fosgate","JOYING","M-TEK"]))].sort((a, b) => a.localeCompare(b));
+$("#brandWall").innerHTML = BRANDS.map(b => `<span>${esc(b)}</span>`).join("");
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}${PLUS}</summary><p>${esc(a)}</p></details>`).join("");
+
+/* letter roll and split text */
+function rollify(el) { if (el.dataset.rolled) return; el.dataset.rolled = 1; const t = el.textContent; el.setAttribute("aria-label", t); el.innerHTML = [...t].map((c, i) => c === " " ? `<i aria-hidden="true" style="width:.28em"></i>` : `<i aria-hidden="true" style="--i:${i}"><b>${esc(c)}</b><b>${esc(c)}</b></i>`).join(""); }
+$$("nav.main a").forEach(a => { const s = document.createElement("span"); s.className = "roll"; s.textContent = a.textContent.trim(); a.textContent = ""; a.appendChild(s); });
+$$(".roll").forEach(rollify);
+function splitText(el) { if (el.dataset.done) return; el.dataset.done = 1; const words = el.textContent.trim().split(/\s+/); el.setAttribute("aria-label", words.join(" ")); let n = 0;
+  el.innerHTML = words.map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="ch" style="--n:${n++}">${esc(c)}</span>`).join("")}</span>`).join(" "); }
+$$("[data-split]").forEach(splitText);
+
+/* product grid with group tabs */
+const POP8 = ["ct-27378052","ct-87312339","ct-40454371","ct-73077727","ct-97303755","ct-19162612"];
+const GROUPS8 = [["pop","Popular"]].concat(CATS.slice(0, 5).map(c => [c.id, c.name]));
+$("#ptabs8").innerHTML = GROUPS8.map(([k, n], i) => `<button role="tab" aria-selected="${i === 0}" data-g="${k}">${n}</button>`).join("");
+function grid8(k) {
+  let l = k === "pop" ? POP8.map(id => byId[id]).filter(Boolean) : P.filter(p => p.cat === k);
+  if (k === "pop") l = l.concat(P.filter(p => !POP8.includes(p.id) && ["stereos","fog","steering","dashcams"].includes(p.type)));
+  $("#grid8").innerHTML = l.slice(0, 8).map(prodCard).join("");
+  $$("#grid8 .prod").forEach((c, i) => { c.setAttribute("data-tilt", ""); c.classList.add("glare"); c.style.setProperty("--d", i); });
+  bindTilt($("#grid8"));
+  if (window.gsap && !reduce) gsap.fromTo("#grid8 .prod", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: .8, ease: "power3.out", stagger: .05, clearProps: "opacity"});
+}
+$("#ptabs8").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return; $$("#ptabs8 button").forEach(x => x.setAttribute("aria-selected", x === b)); grid8(b.dataset.g); });
+
+/* micro-interactions: tilt, glare, magnetic buttons */
+function bindTilt(root) {
+  if (!fine || reduce) return;
+  $$("[data-tilt]", root).forEach(el => { if (el.dataset.tb) return; el.dataset.tb = 1;
+    el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add("tilting"); el.style.setProperty("--ry", ((x - .5) * 8).toFixed(2) + "deg"); el.style.setProperty("--rx", ((.5 - y) * 8).toFixed(2) + "deg"); });
+    el.addEventListener("pointerleave", () => { el.classList.remove("tilting"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+  });
+}
+document.addEventListener("pointermove", e => { const g = e.target.closest && e.target.closest(".glare"); if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty("--mx", (e.clientX - r.left) + "px"); g.style.setProperty("--my", (e.clientY - r.top) + "px"); }, {passive: true});
+if (fine && !reduce) $$(".mag").forEach(b => {
+  b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
+  b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+});
+document.addEventListener("click", e => { const a = e.target.closest("[data-add]"); if (a) { const c = $("#cartCount"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); } });
+
+/* build deck: stacked, fans out on hover or when it scrolls into view on touch */
+const DECK = [bById.thar, bById.sclass, bById.ertiga, bById.figo].filter(Boolean);
+$("#deck").innerHTML = DECK.map((b, i) => `<a class="dcard" href="#build-${b.id}" data-k="${i}"><img src="assets/img/${b.img}" alt="${esc(b.alt)}" loading="lazy"><div class="tx"><small>${esc(b.car)}</small><b>${esc(b.title)}</b><span>${b.parts.length} parts${b.promo ? " · promo image" : ""}</span></div></a>`).join("");
+$("#deckList").innerHTML = DECK.map((b, i) => `<a href="#build-${b.id}" data-k="${i}"><b>${esc(b.title)}</b><span>${b.parts.length} parts</span></a>`).join("");
+const deckEl = $("#deck"), dcards = $$(".dcard", deckEl);
+let deckFan = false, deckFocus = -1;
+function layoutDeck() {
+  const n = dcards.length, m = isMob(), sp = m ? 58 : Math.min(150, deckEl.clientWidth / 5.2);
+  dcards.forEach((c, i) => {
+    const o = i - (n - 1) / 2;
+    let x, y, r, s, z;
+    if (deckFan) { x = o * sp; y = Math.abs(o) * (m ? 10 : 16); r = o * (m ? 7 : 9); s = 1; z = 10 + n - i; if (i === deckFocus) { y -= m ? 14 : 34; s = 1.06; z = 50; } }
+    else { x = i * 7; y = i * 6; r = i === 0 ? -2 : (i % 2 ? 1 : -1) * (3 + i * 2); s = 1 - i * .025; z = 10 + n - i; }
+    c.style.setProperty("--x", x + "px"); c.style.setProperty("--y", y + "px"); c.style.setProperty("--r", r + "deg"); c.style.setProperty("--s", s); c.style.setProperty("--z", z);
+  });
+  $$("#deckList a").forEach((a, i) => a.classList.toggle("on", i === deckFocus));
+}
+const fanOn = () => { deckFan = true; layoutDeck(); };
+const setFocus = k => { deckFocus = k; if (!deckFan) deckFan = true; layoutDeck(); };
+deckEl.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") fanOn(); });
+deckEl.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { deckFan = false; deckFocus = -1; layoutDeck(); } });
+dcards.forEach((c, i) => { c.addEventListener("pointerenter", () => setFocus(i)); c.addEventListener("focus", () => setFocus(i)); });
+$$("#deckList a").forEach((a, i) => { a.addEventListener("pointerenter", () => setFocus(i)); a.addEventListener("pointerleave", () => { if (!deckEl.matches(":hover")) { deckFan = false; deckFocus = -1; layoutDeck(); } }); });
+layoutDeck();
+if ("IntersectionObserver" in window && !fine) new IntersectionObserver(es => es.forEach(e => { deckFan = e.isIntersecting; if (!deckFan) deckFocus = -1; layoutDeck(); }), {threshold: .55}).observe(deckEl);
+
+/* services list next to the sphere */
+$("#svcList").innerHTML = SERVICES.map(s => `<a href="${s.b ? "#build-" + s.b : s.link}" data-svc><div><h3>${esc(s.t)}</h3></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><p>${esc(s.d)}</p></a>`).join("");
+
+/* how it works */
+$("#mk0").innerHTML = `<div class="mk-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>stereo for creta<span class="cur"></span></div>` +
+  P.filter(p => p.type === "stereos").slice(0, 3).map((p, i) => `<div class="mk-row" style="--i:${i}">${PH(p)}<div><b>${esc(p.name.length > 34 ? p.name.slice(0, 32) + "…" : p.name)}</b><small>${esc(p.brand || TYPE[p.type].name)}</small></div><span class="pr">${inr(p.price)}</span></div>`).join("");
+$("#mkCal").innerHTML = ["M","T","W","T","F","S","S"].map(d => `<span style="background:none;font-size:11px">${d}</span>`).join("") + Array.from({length: 14}, (_, i) => `<span class="${i === 9 ? "pick" : i > 4 && i !== 6 && i !== 12 ? "av" : ""}">${i + 15}</span>`).join("");
+const accBtns = $$("#acc button"); let accI = 0, accT = null;
+function accGo(i) { accI = i; accBtns.forEach((b, k) => b.setAttribute("aria-expanded", k === i)); $$("#mock .pane").forEach((p, k) => p.classList.toggle("on", k === i)); clearTimeout(accT); if (!reduce && accVisible) accT = setTimeout(() => accGo((accI + 1) % 3), 6000); }
+let accVisible = false;
+accBtns.forEach((b, i) => b.addEventListener("click", () => accGo(i)));
+if ("IntersectionObserver" in window) new IntersectionObserver(es => { accVisible = es[0].isIntersecting; $("#acc").classList.toggle("paused", !accVisible); if (accVisible) accGo(accI); else clearTimeout(accT); }, {threshold: .35}).observe($("#acc"));
+
+/* bento bits */
+const FIN8 = [["carbon","Carbon fibre"],["forged","Forged carbon"],["marble","Marble"],["wood","Wood grain"]];
+$("#dipSw").innerHTML = FIN8.map(([k, l], i) => `<button class="fin-${k}" aria-label="${l}" title="${l}" aria-pressed="${i === 0}" data-fin="${k}"></button>`).join("");
+$("#dipSw").addEventListener("click", e => { const b = e.target.closest("[data-fin]"); if (!b) return; $$("#dipSw button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#dipTile").className = "diptile fin-" + b.dataset.fin; });
+$("#eq").innerHTML = Array.from({length: 14}, (_, i) => `<i style="--i:${i};--h:${40 + Math.round(Math.abs(Math.sin(i * 1.7)) * 58)}%"></i>`).join("");
+$("#mq").innerHTML = BRANDS.concat(BRANDS).map(b => `<span>${esc(b)}</span>`).join("");
+
+/* picture tunnel */
+const TUN = [
+  ["thar-night.jpg","Thar Redefined","Build","#build-thar"],["mood-lighting.jpg","Halo headlights","Example","#shop-lighting"],["ertiga-build.jpg","Ertiga, fully reworked","Build","#build-ertiga"],
+  ["ertiga-seats.jpg","Ertiga seats","Build","#build-ertiga"],["mood-audio.jpg","Boot subwoofers","Example","#shop-audio"],["figo-damping.jpg","Figo sound damping","Build","#build-figo"],
+  ["sclass-after-wide.jpg","S-Class conversion","Promo","#build-sclass"],["mood-interior.jpg","Stitched leather","Example","#shop-interior"],["ertiga-joying.jpg","JOYING head unit","Build","#build-ertiga"],
+  ["figo-door.jpg","Figo door speakers","Build","#build-figo"],["sclass-detail-1.jpg","S-Class detail","Promo","#build-sclass"],["mood-exterior.jpg","Exterior styling","Example","#shop-exterior"],
+  ["ertiga-steering.jpg","Ertiga steering","Build","#build-ertiga"],["ertiga-rockford.jpg","Rockford Fosgate audio","Build","#build-ertiga"],["sclass-detail-3.jpg","S-Class grille","Promo","#build-sclass"],["ertiga-alloys.jpg","Ertiga alloys","Build","#build-ertiga"]
+];
+const ring = $("#tunRing"), vp = $("#tunVp");
+ring.innerHTML = TUN.map(([f, t, k, h]) => `<a class="tcard" href="${h}" draggable="false"><img src="assets/img/${f}" alt="${esc(t)}" loading="lazy" draggable="false"><figcaption><span>${esc(t)}</span><small>${k}</small></figcaption></a>`).join("");
+const tcards = $$(".tcard", ring);
+const tun = {a: 0, v: reduce ? 0 : -0.06, auto: !reduce, drag: false, lx: 0, moved: 0, R: 0, step: 360 / TUN.length, raf: 0, vis: false};
+function tunLayout() {
+  const m = isMob(), cw = m ? 180 : 300, ch = m ? 240 : 400;
+  ring.style.setProperty("--cw", cw + "px"); ring.style.setProperty("--ch", ch + "px");
+  tun.R = Math.round((cw + (m ? 18 : 30)) / 2 / Math.tan(Math.PI / TUN.length));
+  tcards.forEach((c, i) => c.style.transform = `rotateY(${i * tun.step}deg) translateZ(${-tun.R}px)`);
+  tunPaint();
+}
+function tunPaint() { ring.style.transform = `translateZ(${tun.R * .78}px) rotateY(${tun.a}deg)`; }
+function tunTick() { tun.raf = 0; if (!tun.drag) { if (tun.auto) tun.v += (-0.06 - tun.v) * .03; else tun.v *= .93; tun.a += tun.v; tunPaint(); } if (tun.vis) tun.raf = requestAnimationFrame(tunTick); }
+vp.addEventListener("pointerdown", e => { tun.drag = true; tun.lx = e.clientX; tun.moved = 0; vp.setPointerCapture(e.pointerId); });
+vp.addEventListener("pointermove", e => { if (!tun.drag) return; const dx = e.clientX - tun.lx; tun.lx = e.clientX; tun.moved += Math.abs(dx); tun.v = dx * .12; tun.a += dx * .12; tunPaint(); });
+const tunUp = () => { tun.drag = false; };
+vp.addEventListener("pointerup", tunUp); vp.addEventListener("pointercancel", tunUp);
+vp.addEventListener("click", e => { if (tun.moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+vp.addEventListener("wheel", e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); tun.v = -e.deltaX * .04; } }, {passive: false});
+const tunNudge = d => { tun.v = 0; const target = Math.round((tun.a + d * tun.step) / tun.step) * tun.step; if (window.gsap && !reduce) gsap.to(tun, {a: target, duration: .8, ease: "power3.out", onUpdate: tunPaint}); else { tun.a = target; tunPaint(); } };
+vp.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); tunNudge(1); } if (e.key === "ArrowRight") { e.preventDefault(); tunNudge(-1); } });
+$("#tunPrev").onclick = () => tunNudge(1); $("#tunNext").onclick = () => tunNudge(-1);
+$("#tunPause").onclick = () => { tun.auto = !tun.auto; const b = $("#tunPause"); b.setAttribute("aria-pressed", !tun.auto); b.setAttribute("aria-label", tun.auto ? "Pause the picture tunnel" : "Play the picture tunnel");
+  b.innerHTML = tun.auto ? `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>` : `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>`; };
+if (reduce) $("#tunPause").click();
+tunLayout();
+if ("IntersectionObserver" in window) new IntersectionObserver(es => { tun.vis = es[0].isIntersecting; if (tun.vis && !tun.raf) tun.raf = requestAnimationFrame(tunTick); }, {rootMargin: "100px"}).observe(vp);
+
+/* 3D stage */
+const STOPS = 6;
+let g3 = null, sph = null, has3d = false;
+try { const c = document.createElement("canvas"); has3d = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) {}
+if (!has3d) html8.classList.add("no3d");
+$("#rail").innerHTML = Array.from({length: STOPS}, (_, i) => `<button aria-label="${["Front","Lighting","Exterior","Sound lab and cabin","Cameras","Visit"][i]}" data-s="${i}"></button>`).join("");
+const HOT = [["lighting","Lighting",1],["exterior","Spoilers",2],["audio","Audio",3],["interior","Interior",3],["cameras","Cameras",4]];
+$("#hots").innerHTML = HOT.map(([k, n, s]) => `<a class="hot" href="#shop-${k}" data-h="${k}" data-s="${s}"><i></i><span>${n}<small>${P.filter(p => p.cat === k).length} parts</small></span></a>`).join("");
+const hotEls = $$("#hots .hot"), stopEls = $$(".stop"), railBtns = $$("#rail button");
+let stageP = 0, curStop = -1;
+function stageProgress() { const s = $("#stage8"), r = s.getBoundingClientRect(), h = s.offsetHeight - innerHeight; return h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 0; }
+function stageUpdate() {
+  if (!$("#v-home").classList.contains("on")) return;
+  stageP = stageProgress(); const sp = stageP * (STOPS - 1);
+  if (g3) g3.setProgress(sp);
+  const near = Math.round(sp), close = Math.abs(sp - near) < .32;
+  const k = close ? near : -1;
+  if (k !== curStop) { curStop = k; stopEls.forEach(el => el.classList.toggle("on", +el.dataset.stop === k)); railBtns.forEach((b, i) => b.classList.toggle("on", i === near)); }
+  railBtns.forEach((b, i) => b.classList.toggle("on", i === near));
+  const fade = Math.max(0, 1 - sp * 2.2);
+  $("#stCopy").style.opacity = fade; $("#stCopy").style.transform = `translateY(${-sp * 60}px)`;
+  $("#stCta").style.opacity = Math.max(0, 1 - sp * 3); $("#stCta").style.pointerEvents = sp < .25 ? "" : "none";
+  $("#scrollHint").style.opacity = sp < .05 ? 1 : 0;
+  if (g3 && sp > .55 && !g3.lit) { g3.ignite(); holdDone(); }
+}
+railBtns.forEach(b => b.onclick = () => { const s = $("#stage8"), h = s.offsetHeight - innerHeight; const y = s.offsetTop + h * (+b.dataset.s / (STOPS - 1)); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({top: y, behavior: reduce ? "auto" : "smooth"}); });
+function placeHots(an) {
+  const sp = stageP * (STOPS - 1);
+  hotEls.forEach(el => { const a = an[el.dataset.h], s = +el.dataset.s, d = Math.abs(sp - s);
+    const on = a && a.on && d < .75 && (sp > .5);
+    el.classList.toggle("on", !!on); el.classList.toggle("act", d < .3);
+    if (a) el.style.transform = `translate(${a.x}px,${a.y}px)`; });
+}
+/* hold to light */
+let holdV = 0, holdRaf = 0, holding = false;
+function holdDone() { const b = $("#holdBtn"); b.classList.add("lit"); b.style.setProperty("--h", 1); $("#holdTx").textContent = "Lights on"; }
+function holdTick() { holdRaf = 0; holdV = Math.max(0, Math.min(1, holdV + (holding ? .028 : -.05))); $("#holdBtn").style.setProperty("--h", holdV);
+  if (holdV >= 1) { holding = false; if (g3) g3.ignite(); holdDone(); return; } if (holdV > 0 || holding) holdRaf = requestAnimationFrame(holdTick); }
+const holdStart = e => { if (g3 && g3.lit) return; e.preventDefault(); holding = true; if (!holdRaf) holdRaf = requestAnimationFrame(holdTick); };
+const holdEnd = () => { holding = false; };
+$("#holdBtn").addEventListener("pointerdown", holdStart); $("#holdBtn").addEventListener("pointerup", holdEnd); $("#holdBtn").addEventListener("pointerleave", holdEnd);
+$("#holdBtn").addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) holdStart(e); });
+$("#holdBtn").addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") holdEnd(); });
+
+function start3D() {
+  if (!has3d || g3 === false) return Promise.resolve();
+  return new Promise(ok => {
+    const s = document.createElement("script"); s.src = "assets/js/garage3d.js";
+    s.onload = () => { try {
+      g3 = CTZ3D.mount($("#garage"), {mobile: isMob(), onFrame: placeHots});
+      if (reduce) { g3.setProgress(0); g3.ignite(); g3.renderOnce(); } else g3.start();
+      sph = CTZ3D.sphere($("#sphere"), {mobile: isMob()});
+      const so = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (reduce) { if (v) sph.renderOnce(); return; } if (v) { sph.start(); sph.setVisible(true); } else sph.setVisible(false); }, {rootMargin: "120px"});
+      so.observe($("#sphere"));
+      const go = new IntersectionObserver(es => { if (g3 && !reduce) g3.setVisible(es[0].isIntersecting); });
+      go.observe($("#stage8"));
+      $("#garage").addEventListener("pointermove", e => { if (g3) g3.setPointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, {passive: true});
+      $$("#svcList a").forEach(a => a.addEventListener("pointerenter", () => { if (sph) { sph.pulse(); sph.spin(.02); } }));
+    } catch (err) { console.warn("3D off:", err.message); html8.classList.add("no3d"); g3 = false; } ok(); };
+    s.onerror = () => { html8.classList.add("no3d"); ok(); };
+    document.head.appendChild(s);
+  });
+}
+addEventListener("scroll", () => { stageUpdate(); if (sph) { const r = $("#sound").getBoundingClientRect(); const p = 1 - (r.bottom / (innerHeight + r.height)); sph.setScroll(Math.max(0, (p - .5)) * .7); } }, {passive: true});
+addEventListener("resize", () => { tunLayout(); layoutDeck(); stageUpdate(); });
+document.addEventListener("ctz:route", e => { const home = e.detail === "home"; if (g3) g3.setVisible(home); if (sph) sph.setVisible(home); tun.vis = home && tun.vis; if (home) { requestAnimationFrame(() => { tunLayout(); layoutDeck(); stageUpdate(); if (window.ScrollTrigger) ScrollTrigger.refresh(); }); } });
+
+/* header hides on scroll down outside the stage, shows on scroll up */
+let lastY = scrollY; addEventListener("scroll", () => { const y = scrollY, inStage = $("#v-home").classList.contains("on") && y < $("#stage8").offsetHeight - innerHeight; html8.classList.toggle("hd-hide", !inStage && y > lastY && y > 300 && !document.body.classList.contains("lock")); lastY = y; }, {passive: true});
 
 /* shop */
 const makes = [...new Set(CARS.map(c => c.split(" ").slice(0, c.startsWith("Maruti Suzuki") ? 2 : 1).join(" ")))].sort();
@@ -1852,243 +2344,189 @@ function route() {
   if (!firstRoute) { const t = $(".view.on h1"); if (t) t.focus({preventScroll: true}); }
   firstRoute = false;
   observe();
+  document.dispatchEvent(new CustomEvent("ctz:route", {detail: v}));
 }
 addEventListener("hashchange", () => { closeAll(true); route(); });
 
-/* hero: hide the header logo while the big one is on screen, and the WhatsApp button while the quick links are */
-if ("IntersectionObserver" in window) { const hl = $(".hx-logo img"), dk = $(".hx-dock"); const ho = new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle(e.target === dk ? "dock-on" : "hlogo-on", e.isIntersecting)), {threshold: 0.05}); if (hl) ho.observe(hl); if (dk) ho.observe(dk); }
 const io = "IntersectionObserver" in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -6% 0px"}) : null;
 function observe() { $$(".view.on .reveal:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in")); }
 
 renderCart();
 route();
 
-/* 3D subwoofer: three.js loads only when the section comes near */
-const wf = $("#woofer");
-let playing = false, actx, timer, nextT = 0, lastKick = -9;
-function initWoofer() {
-  if (!window.THREE || wf.classList.contains("three")) return;
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias: true, alpha: true}); } catch (e) { return; }
-  const T = THREE, scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 50);
-  cam.position.set(0, 0, 7.4);
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  wf.appendChild(renderer.domElement); wf.classList.add("three");
-  renderer.domElement.setAttribute("aria-label", "3D subwoofer that moves with the bass line"); renderer.domElement.setAttribute("role", "img");
-  const metal = new T.MeshStandardMaterial({color: 0x2a2f36, metalness: .85, roughness: .32});
-  const dark = new T.MeshStandardMaterial({color: 0x15181c, metalness: .2, roughness: .75, side: T.DoubleSide});
-  const rubber = new T.MeshStandardMaterial({color: 0x0c0d0f, metalness: 0, roughness: .55, side: T.DoubleSide});
-  const chrome = new T.MeshStandardMaterial({color: 0xcfd6dd, metalness: 1, roughness: .18});
-  const lathe = (pts, mat) => new T.Mesh(new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), 96), mat);
-  const g = new T.Group(), moving = new T.Group();
-  g.add(lathe([[1.38, 0], [1.78, 0], [1.78, .1], [1.42, .1]], metal));
-  const ring = new T.Mesh(new T.TorusGeometry(1.6, .03, 12, 140), new T.MeshBasicMaterial({color: 0xd0262d}));
-  ring.rotation.x = Math.PI / 2; ring.position.y = .12; g.add(ring);
-  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, s = new T.Mesh(new T.CylinderGeometry(.06, .06, .06, 16), chrome); s.position.set(Math.cos(a) * 1.62, .12, Math.sin(a) * 1.62); g.add(s); }
-  const sur = []; for (let i = 0; i <= 24; i++) { const t = i / 24 * Math.PI; sur.push([1.27 - .14 * Math.cos(t), .02 + .13 * Math.sin(t)]); }
-  moving.add(lathe(sur, rubber));
-  const cone = []; for (let i = 0; i <= 30; i++) { const r = .4 + .73 * (i / 30); cone.push([r, -.42 * Math.pow(1 - i / 30, 1.4) + .02]); }
-  moving.add(lathe(cone, dark));
-  const cap = new T.Mesh(new T.SphereGeometry(.46, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2.4), new T.MeshStandardMaterial({color: 0x1d2228, metalness: .6, roughness: .35}));
-  cap.scale.y = .55; cap.position.y = -.38; moving.add(cap);
-  const badge = new T.Mesh(new T.TorusGeometry(.47, .015, 8, 80), chrome); badge.rotation.x = Math.PI / 2; badge.position.y = -.37; moving.add(badge);
-  g.add(moving); g.rotation.x = Math.PI / 2; scene.add(g);
-  scene.add(new T.AmbientLight(0xffffff, .28));
-  const key = new T.DirectionalLight(0xffffff, .9); key.position.set(-3, 4, 5); scene.add(key);
-  const blue = new T.PointLight(0x5bbcf8, 2.2, 14); blue.position.set(-3.5, 2, 3); scene.add(blue);
-  const red = new T.PointLight(0xd0262d, 2.6, 14); red.position.set(3.2, -2.4, 2.4); scene.add(red);
-  let tx = 0, ty = 0, rx = 0, ry = 0, vis = true, lastS = 0, running = false;
-  const size = () => { const s = wf.clientWidth; lastS = s; if (!s) return; renderer.setSize(s, s, false); };
-  size(); addEventListener("resize", size);
-  wf.addEventListener("pointermove", e => { const r = wf.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * .7; ty = ((e.clientY - r.top) / r.height - .5) * .7; });
-  wf.addEventListener("pointerleave", () => { tx = ty = 0; });
-  const t0 = performance.now();
-  function loop(now) {
-    if (!vis || !$("#v-home").classList.contains("on")) { running = false; return; }
-    const t = (now - t0) / 1000;
-    if (wf.clientWidth && wf.clientWidth !== lastS) size();
-    rx += (ty - rx) * .06; ry += (tx - ry) * .06;
-    g.rotation.x = Math.PI / 2 + rx + (reduce ? 0 : Math.sin(t * .5) * .05);
-    g.rotation.z = -ry + (reduce ? 0 : Math.sin(t * .37) * .05);
-    let d = 0;
-    if (playing && actx) { const since = actx.currentTime - lastKick; d = since >= 0 && since < .4 ? Math.exp(-since * 11) : 0; }
-    else if (!reduce) d = (Math.sin(t * 2.2) * .5 + .5) * .1;
-    moving.position.y = d * .32;
-    ring.material.color.setRGB(.55 + d * .45, .12 + d * .1, .14 + d * .1);
-    red.intensity = 2.2 + d * 5;
-    renderer.render(scene, cam);
-    requestAnimationFrame(loop);
+/* ===== Medusa storefront adapter =====
+   Off by default: the cart sends orders on WhatsApp. To take payments through a Medusa v2 backend, set this before the page script:
+   window.CARTUNEZ_MEDUSA = {url: "https://api.cartunez.in", key: "pk_...", provider: "pp_razorpay_razorpay", razorpayKey: "rzp_live_..."};
+   Products are matched by variant SKU, which must equal the site SKU (CT-12345678). Prices then come from Medusa. */
+const Shop = {mode: "whatsapp", variants: {}, region: null};
+(function medusa() {
+  const M = window.CARTUNEZ_MEDUSA;
+  if (!M || !M.url || !M.key) return;
+  const base = M.url.replace(/\/$/, "");
+  const api = (path, body) => fetch(base + path, {method: body ? "POST" : "GET", credentials: "include",
+    headers: {"content-type": "application/json", "x-publishable-api-key": M.key}, body: body ? JSON.stringify(body) : undefined})
+    .then(r => r.json().then(j => r.ok ? j : Promise.reject(new Error(j.message || ("HTTP " + r.status)))));
+  Shop.api = api;
+  async function boot() {
+    const {regions} = await api("/store/regions");
+    const reg = regions.find(r => r.id === M.region) || regions.find(r => r.currency_code === "inr") || regions[0];
+    if (!reg) throw new Error("no region");
+    Shop.region = reg;
+    let off = 0, n = 1;
+    while (off < n) {
+      const d = await api(`/store/products?region_id=${reg.id}&limit=100&offset=${off}&fields=id,title,*variants,*variants.calculated_price`);
+      (d.products || []).forEach(pr => (pr.variants || []).forEach(v => { if (v.sku) Shop.variants[v.sku] = {id: v.id, price: v.calculated_price ? v.calculated_price.calculated_amount : null}; }));
+      n = d.count || 0; off += (d.products || []).length; if (!(d.products || []).length) break;
+    }
+    let live = 0;
+    P.forEach(p => { const v = Shop.variants[p.sku]; if (v) { live++; if (v.price != null) p.price = v.price; } p.online = !!v; });
+    Shop.mode = "medusa";
+    document.documentElement.classList.add("medusa-on");
+    const pay = document.createElement("button"); pay.className = "btn8 lite"; pay.id = "cPay"; pay.type = "button"; pay.textContent = "Pay online";
+    pay.style.cssText = "width:100%;justify-content:center;margin-bottom:10px";
+    $("#cSend").before(pay); pay.onclick = openCheckout;
+    renderCart(); route();
+    console.info("Medusa store on:", live, "of", P.length, "parts matched");
   }
-  const start = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) start(); }).observe(wf); else start();
-  addEventListener("hashchange", () => setTimeout(start, 50));
-}
-let threeAsked = false;
-function loadThree() {
-  if (threeAsked) return; threeAsked = true;
-  const s = document.createElement("script");
-  s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-  s.onload = initWoofer; document.head.appendChild(s);
-}
-if ("IntersectionObserver" in window) { const lo = new IntersectionObserver(es => { if (es[0].isIntersecting) { loadThree(); lo.disconnect(); } }, {rootMargin: "600px"}); lo.observe(wf); } else loadThree();
-
-function schedule() {
-  while (nextT < actx.currentTime + .12) {
-    const o = actx.createOscillator(), gn = actx.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(110, nextT); o.frequency.exponentialRampToValueAtTime(42, nextT + .28);
-    gn.gain.setValueAtTime(.0001, nextT); gn.gain.exponentialRampToValueAtTime(.45, nextT + .01); gn.gain.exponentialRampToValueAtTime(.0001, nextT + .42);
-    o.connect(gn); gn.connect(actx.destination); o.start(nextT); o.stop(nextT + .45);
-    const at = nextT; setTimeout(() => { lastKick = at; }, Math.max(0, (at - actx.currentTime) * 1000));
-    nextT += .5;
+  function openCheckout() {
+    const items = Object.entries(cart).filter(([id]) => byId[id] && byId[id].online);
+    const skipped = Object.keys(cart).length - items.length;
+    let el = $("#co");
+    if (!el) { el = document.createElement("aside"); el.id = "co"; el.className = "drawer"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Checkout"); document.body.appendChild(el); }
+    el.innerHTML = `<div class="dr-hd"><div><h2>Checkout</h2><small>${items.length} part${items.length === 1 ? "" : "s"}${skipped ? `, ${skipped} to confirm on WhatsApp` : ""}</small></div><button class="x" id="coClose" aria-label="Close checkout">${X}</button></div>
+      <form class="dr-items" id="coForm" style="display:grid;gap:10px;align-content:start">
+        <input name="name" required placeholder="Full name" autocomplete="name"><input name="phone" required placeholder="Mobile number" autocomplete="tel" inputmode="tel"><input name="email" type="email" required placeholder="Email" autocomplete="email">
+        <label style="display:flex;gap:10px;align-items:center"><input type="radio" name="ship" value="fit" checked style="width:auto">Fit it at the S.P. Road shop</label>
+        <label style="display:flex;gap:10px;align-items:center"><input type="radio" name="ship" value="post" style="width:auto">Ship it to me</label>
+        <div id="coAddr" hidden style="display:grid;gap:10px"><input name="addr" placeholder="Address" autocomplete="street-address"><input name="city" placeholder="City" autocomplete="address-level2"><input name="pin" placeholder="PIN code" inputmode="numeric" autocomplete="postal-code"></div>
+        <p class="note" id="coMsg" role="status"></p>
+        <button class="btn8 red" type="submit" style="justify-content:center">Pay ${inr(total())}</button>
+      </form>`;
+    openLayer(el, $("#coForm input"));
+    $("#coClose").onclick = () => closeAll();
+    $$("#coForm [name=ship]").forEach(r => r.onchange = () => { $("#coAddr").hidden = $("#coForm").ship.value !== "post"; });
+    $("#coForm").onsubmit = e => { e.preventDefault(); placeOrder(items, new FormData(e.target)).catch(err => { $("#coMsg").textContent = "Couldn't start the payment: " + err.message + ". You can still send the order on WhatsApp."; }); };
   }
-}
-function setBass(on) {
-  try {
-    if (on && !actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    playing = on;
-    if (on) { actx.resume(); nextT = actx.currentTime + .05; schedule(); timer = setInterval(schedule, 40); } else clearInterval(timer);
-  } catch (err) { playing = false; }
-  const b = $("#bassBtn"); b.querySelector("span").textContent = playing ? "Stop the bass" : "Play a bass line"; b.setAttribute("aria-pressed", playing);
-}
-$("#bassBtn").onclick = () => setBass(!playing);
-document.addEventListener("visibilitychange", () => { if (document.hidden && playing) setBass(false); });
-addEventListener("hashchange", () => { if (playing) setBass(false); });
-}
+  async function placeOrder(items, f) {
+    const msg = t => { $("#coMsg").textContent = t; };
+    const [first, ...rest] = String(f.get("name")).trim().split(/\s+/);
+    const shop = {address_1: "Shop No. 12 & 13, Veer Hanuman Temple, S.P. Road", city: "Secunderabad", postal_code: "500003"};
+    const post = f.get("ship") === "post";
+    const addr = Object.assign({first_name: first, last_name: rest.join(" ") || "-", phone: f.get("phone"), country_code: "in", province: "Telangana"},
+      post ? {address_1: f.get("addr"), city: f.get("city"), postal_code: f.get("pin")} : shop);
+    msg("Creating your order…");
+    let {cart: c} = await api("/store/carts", {region_id: Shop.region.id, email: f.get("email")});
+    for (const [id, q] of items) ({cart: c} = await api(`/store/carts/${c.id}/line-items`, {variant_id: Shop.variants[byId[id].sku].id, quantity: q}));
+    ({cart: c} = await api(`/store/carts/${c.id}`, {email: f.get("email"), shipping_address: addr, billing_address: addr, metadata: {fulfilment: post ? "ship" : "fit-in-shop"}}));
+    const {shipping_options: opts} = await api(`/store/shipping-options?cart_id=${c.id}`);
+    const want = post ? /ship|deliver|courier/i : /pick|fit|store|shop/i;
+    const opt = (opts || []).find(o => want.test(o.name)) || (opts || [])[0];
+    if (opt) ({cart: c} = await api(`/store/carts/${c.id}/shipping-methods`, {option_id: opt.id}));
+    const {payment_collection: pc} = await api("/store/payment-collections", {cart_id: c.id});
+    const provider = M.provider || "pp_razorpay_razorpay";
+    const {payment_collection: pc2} = await api(`/store/payment-collections/${pc.id}/payment-sessions`, {provider_id: provider});
+    const ses = (pc2.payment_sessions || []).find(s => s.provider_id === provider) || {};
+    const complete = async () => { msg("Confirming your order…"); const r = await api(`/store/carts/${c.id}/complete`, {});
+      if (r.type !== "order") throw new Error("payment not confirmed");
+      cart = {}; save(); renderCart();
+      $("#coForm").innerHTML = `<h3>Order placed</h3><p class="muted">Order ${esc(String(r.order.display_id || r.order.id))}. We'll message you on WhatsApp to confirm ${post ? "delivery" : "your fitting slot"}.</p>`; };
+    if (!/razorpay/.test(provider)) return complete();
+    const orderId = ses.data && (ses.data.razorpayOrder ? ses.data.razorpayOrder.id : ses.data.id);
+    if (!orderId || !M.razorpayKey) throw new Error("Razorpay is not set up");
+    await new Promise((ok, no) => { if (window.Razorpay) return ok(); const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = ok; s.onerror = () => no(new Error("Razorpay didn't load")); document.head.appendChild(s); });
+    msg("Opening Razorpay…");
+    new window.Razorpay({key: M.razorpayKey, order_id: orderId, name: "Cartunez", description: items.length + " parts", prefill: {name: f.get("name"), email: f.get("email"), contact: f.get("phone")}, theme: {color: "#d0262d"},
+      handler: () => complete().catch(err => msg("Payment received, but we couldn't confirm the order yet (" + err.message + "). We'll check and message you.")),
+      modal: {ondismiss: () => msg("Payment window closed. Nothing was charged.")}}).open();
+  }
+  boot().catch(e => console.warn("Medusa store off, using WhatsApp:", e.message));
+})();
 
-/* motion: GSAP + ScrollTrigger for scroll-driven light, Lenis for smooth wheel scrolling on desktop */
-(function motion() {
-  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
-  const html = document.documentElement;
-  const unpre = () => html.classList.remove("pre");
-  const safety = setTimeout(unpre, 2500);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { unpre(); return; }
-  const fine = matchMedia("(pointer: fine)").matches;
+
+/* ===== v8 loader, pixel reveal and scroll motion ===== */
+(function motion8() {
+  const html = document.documentElement, ldr = $("#ldr"), px = $("#px");
   const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   const CDN = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/";
-  const lenisP = fine ? load("https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js").catch(() => null) : Promise.resolve();
-  load(CDN + "gsap.min.js").then(() => load(CDN + "ScrollTrigger.min.js")).then(() => lenisP).then(init).catch(e => { unpre(); if (window.console) console.warn("motion off:", e && e.message); });
-
+  const libs = reduce ? Promise.resolve() : load(CDN + "gsap.min.js").then(() => load(CDN + "ScrollTrigger.min.js")).then(() => fine ? load("https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js").catch(() => null) : null).catch(() => null);
+  const home = location.hash === "" || location.hash === "#home" || location.hash === "#main";
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  const firstImg = new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = "assets/img/logo.png"; });
+  const tasks = [fonts, firstImg, libs, home ? start3D() : Promise.resolve()];
+  let done = 0; const bar = ldr && $(".bar", ldr), num = ldr && $("#ldrN");
+  let shown = 0, target = 0; const t0 = performance.now();
+  tasks.forEach(t => t.then(() => { done++; target = done / tasks.length; }));
+  const MIN = reduce ? 0 : 1100, MAX = 4200;
+  function tick() {
+    const el = performance.now() - t0;
+    shown += (Math.max(target, Math.min(.9, el / MAX)) - shown) * .12;
+    if (bar) bar.style.setProperty("--p", shown.toFixed(3));
+    if (num) num.textContent = String(Math.round(shown * 100)).padStart(3, "0");
+    if ((target >= 1 && el > MIN && shown > .985) || el > MAX) return finish();
+    requestAnimationFrame(tick);
+  }
+  if (!ldr || reduce) { html.classList.add("no-ldr"); Promise.all(tasks).then(() => { if (!home) start3D(); init(); }); }
+  else requestAnimationFrame(tick);
+  let finished = false;
+  function finish() {
+    if (finished) return; finished = true;
+    if (bar) bar.style.setProperty("--p", 1); if (num) num.textContent = "100";
+    setTimeout(() => { ldr.classList.add("out"); pixelReveal(); init(); if (!home) start3D(); }, 220);
+    setTimeout(() => { ldr.style.display = "none"; }, 900);
+  }
+  /* pixel grid entrance: dark squares clear in a diagonal wave with a little noise */
+  function pixelReveal() {
+    if (!px || !px.getContext) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    px.width = W * dpr; px.height = H * dpr; const c = px.getContext("2d"); c.scale(dpr, dpr);
+    const S = W < 700 ? 28 : 44, cols = Math.ceil(W / S), rows = Math.ceil(H / S), cells = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) cells.push({x, y, t: (x / cols * .55 + (1 - y / rows) * .45) * .75 + Math.random() * .25});
+    const D = 950, t1 = performance.now();
+    (function draw() {
+      const k = (performance.now() - t1) / D; c.clearRect(0, 0, W, H);
+      let left = 0;
+      for (const p of cells) { const a = Math.min(1, Math.max(0, (p.t - k) / .12)); if (a <= 0) continue; left++;
+        const s = S * (.35 + .65 * a); c.fillStyle = a > .85 ? "#050607" : a > .5 ? `rgba(5,6,7,${a})` : `rgba(91,188,248,${a * .9})`;
+        c.fillRect(p.x * S + (S - s) / 2, p.y * S + (S - s) / 2, s + .5, s + .5); }
+      if (left) requestAnimationFrame(draw); else px.style.display = "none";
+    })();
+  }
   function init() {
+    html.classList.remove("pre");
+    stageUpdate();
     const g = window.gsap, ST = window.ScrollTrigger;
-    if (!g || !ST) { unpre(); return; }
-    clearTimeout(safety);
+    if (!g || !ST || reduce) { grid8("pop"); return; }
     g.registerPlugin(ST);
-    html.classList.add("gs");
-    $$("#v-home .reveal").forEach(e => e.classList.add("in"));
-
-    /* smooth scroll */
-    let lenis = null;
-    if (fine && window.Lenis) {
-      lenis = new Lenis({lerp: 0.09, smoothWheel: true});
-      lenis.on("scroll", ST.update);
-      g.ticker.add(t => lenis.raf(t * 1000)); g.ticker.lagSmoothing(0);
-      ["#drItems", "#searchOv", "#filters", "#mnav", "#lb"].forEach(s => { const e = $(s); if (e) e.setAttribute("data-lenis-prevent", ""); });
-      new MutationObserver(() => document.body.classList.contains("lock") ? lenis.stop() : lenis.start()).observe(document.body, {attributes: true, attributeFilter: ["class"]});
-    }
-    addEventListener("hashchange", () => { if (lenis) lenis.scrollTo(0, {immediate: true, force: true}); requestAnimationFrame(() => ST.refresh()); });
-    addEventListener("load", () => ST.refresh());
-
-    /* hero: lights off, then the halos come on under the logo */
-    const h1 = $(".hx h1");
-    h1.innerHTML = `<span class="ln"><span>Get your car rolling</span></span> <em class="ln"><span>in style.</span></em>`;
-    g.set(".hx-dark", {opacity: 1}); unpre();
-    const tl = g.timeline({paused: true, defaults: {ease: "power3.out"}});
-    window.__intro = tl;
-    /* start once the hero photo and fonts are ready; never wait more than 1.6s */
-    { const im = $(".hx-car img"); const imgP = !im || im.complete ? Promise.resolve() : new Promise(r => { im.addEventListener("load", r, {once: true}); im.addEventListener("error", r, {once: true}); });
-      const fontP = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      let started = false; const go = () => { if (!started) { started = true; requestAnimationFrame(() => tl.play()); } };
-      Promise.all([imgP, fontP]).then(go); setTimeout(go, 1600); }
-    tl.to(".hx-dark", {opacity: 0, duration: 1.2, ease: "power2.inOut"}, 0)
-      .from(".hx-logo i", {opacity: 0, scale: 0.4, duration: 1.6}, 0.2)
-      .from(".hx-logo img", {opacity: 0, y: 16, scale: 0.94, duration: 1.2}, 0.25)
-      .from(".hx .eyebrow", {opacity: 0, y: 14, duration: 0.8}, 0.55)
-      .from(".hx h1 .ln>span", {yPercent: 118, duration: 1.1, stagger: 0.12}, 0.6)
-      .from(".hx .lede, .hx .cta", {opacity: 0, y: 22, duration: 0.9, stagger: 0.1}, 0.9)
-      .fromTo(".hx-car img", {filter: "brightness(.05)"}, {filter: "brightness(1)", duration: 1.6, ease: "power2.inOut"}, 0.8)
-      .fromTo(".hx-car", {"--hb": 0}, {"--hb": 1, duration: 0.5, ease: "steps(4)"}, 1.5)
-      .to(".halo", {opacity: 0.5, duration: 0.06, yoyo: true, repeat: 3, ease: "none"}, 2.0)
-      .fromTo(".hx-car", {"--sw": "-140%"}, {"--sw": "560%", duration: 1.8, ease: "power2.inOut"}, 1.9)
-      .from(".hx-dock", {opacity: 0, y: 24, duration: 0.9}, 1.6);
-
-    /* hero: as you scroll the car comes closer and its halos burn brighter; the logo lifts away */
-    g.timeline({scrollTrigger: {trigger: ".hx", start: "top top", end: "bottom top", scrub: 0.6}})
-      .fromTo(".hx-car", {"--sw": "-140%"}, {"--sw": "560%", ease: "none", immediateRender: false}, 0)
-      .to(".hx-car img", {scale: 1.12, yPercent: -4, ease: "none"}, 0)
-      .to(".halo", {scale: 1.5, ease: "none"}, 0)
-      .to(".hx-in", {yPercent: -18, opacity: 0.2, ease: "none"}, 0)
-      .to(".hx-dock", {y: -30, ease: "none"}, 0);
-    /* latest build: light sweeps the Thar, then the auxiliary light flares */
-    g.timeline({scrollTrigger: {trigger: ".spot", start: "top 75%", end: "bottom 40%", scrub: 0.6}})
-      .fromTo(".spot-shot", {"--sw": "-140%"}, {"--sw": "330%", ease: "none", immediateRender: false}, 0)
-      .fromTo(".spot-shot>img", {filter: "brightness(.55) contrast(1.06) saturate(1.08)"}, {filter: "brightness(1.08) contrast(1.06) saturate(1.08)", ease: "none"}, 0)
-      .fromTo(".flare", {opacity: 0, scale: 0.3}, {opacity: 1, scale: 1, ease: "none"}, 0.3)
-      .from(".underglow", {opacity: 0, scaleX: 0.15, ease: "none"}, 0.4)
-      .fromTo(".spot-shot .pin", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, stagger: 0.1, ease: "back.out(2)", immediateRender: false}, 0.1);
-    if (fine) { const hx = $(".hx"); hx.addEventListener("pointermove", e => { const r = hx.getBoundingClientRect(); hx.style.setProperty("--mx", (e.clientX - r.left) + "px"); hx.style.setProperty("--my", (e.clientY - r.top) + "px"); }); }
-
-    /* every section: a studio light tube switches on as it arrives */
-    $$("#v-home > section:not(.hx)").forEach(sec => {
-      sec.classList.add("lz"); const b = document.createElement("i"); b.className = "lightbar"; b.setAttribute("aria-hidden", "true"); sec.prepend(b);
-      g.to(b, {scaleX: 1, ease: "none", scrollTrigger: {trigger: sec, start: "top 92%", end: "top 30%", scrub: true}});
-    });
-    /* garage banner: the headlights switch on as it scrolls in */
-    if ($(".band")) {
-      g.timeline({scrollTrigger: {trigger: ".band", start: "top 85%", end: "center 45%", scrub: 0.6}})
-        .fromTo(".band-media img", {filter: "brightness(.18) contrast(1.05)", scale: 1.12}, {filter: "brightness(.95) contrast(1.05)", scale: 1, ease: "none"}, 0)
-        .fromTo(".band-hl", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, ease: "power2.in", stagger: 0.05}, 0.25);
-    }
-    /* the blue words flicker on like neon, in the logo's sky blue */
-    $$("#v-home h2.big em").forEach(em => {
-      g.set(em, {opacity: 0.18});
-      g.timeline({scrollTrigger: {trigger: em, start: "top 80%", toggleActions: "play none none reverse"}})
-        .to(em, {opacity: 1, duration: 0.05}).to(em, {opacity: 0.3, duration: 0.06}).to(em, {opacity: 1, duration: 0.05})
-        .to(em, {opacity: 0.4, duration: 0.08, delay: 0.08}).to(em, {opacity: 1, filter: "drop-shadow(0 0 18px rgba(91,188,248,.45))", duration: 0.4});
-    });
-    $$("#v-home h2.bar, #v-home .intro-hd p, #v-home .dial-hd .eyebrow").forEach(el => g.from(el, {opacity: 0, y: 26, duration: 1, ease: "power3.out", scrollTrigger: {trigger: el, start: "top 88%"}}));
-
-    /* category cards: reveal masks, light sweep, image settles */
-    g.fromTo(".fc", {clipPath: "inset(100% 0% 0% 0% round 20px)"}, {clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 1.3, stagger: 0.12, ease: "power4.out", scrollTrigger: {trigger: ".feat", start: "top 82%"}});
-    g.fromTo(".fc", {"--cs": "-120%"}, {"--cs": "140%", duration: 1.4, stagger: 0.12, ease: "power2.inOut", delay: 0.5, scrollTrigger: {trigger: ".feat", start: "top 82%"}});
-    g.fromTo(".fc img", {scale: 1.28}, {scale: 1, ease: "none", scrollTrigger: {trigger: ".feat", start: "top bottom", end: "bottom 30%", scrub: true}});
-
-    /* dial: the red arc draws itself and each segment lights up in turn */
-    const arc = $(".dial-svg .dline"), segs = $$(".dial-svg a");
-    if (arc) {
-      const len = arc.getTotalLength();
-      g.fromTo(arc, {strokeDasharray: len, strokeDashoffset: -len}, {strokeDashoffset: 0, ease: "none", scrollTrigger: {trigger: ".dial-wrap", start: "top 85%", end: "center 50%", scrub: true,
-        onUpdate: s => segs.forEach((a, i) => a.classList.toggle("lit", s.progress > (i + 0.6) / 5.6))}});
-      g.from(".dial-svg .dn, .dial-svg .dd", {opacity: 0, y: -12, stagger: 0.08, duration: 0.6, scrollTrigger: {trigger: ".dial-wrap", start: "top 70%"}});
-    }
-    g.from(".dial-list li", {opacity: 0, x: -30, stagger: 0.08, duration: 0.8, ease: "power3.out", scrollTrigger: {trigger: ".dial-list", start: "top 85%"}});
-
-    /* model grid and the ruler that slides with the page */
-    g.from("#selGrid a", {opacity: 0, y: 30, stagger: 0.05, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform", scrollTrigger: {trigger: "#selGrid", start: "top 84%"}});
-    g.fromTo(".ruler", {"--rx": "0px"}, {"--rx": "-600px", ease: "none", scrollTrigger: {trigger: ".ruler", start: "top bottom", end: "bottom top", scrub: true}});
-
-    /* build cards rise, then a glint runs along each bevel */
-    $$(".bv>div").forEach(d => { const s = document.createElement("i"); s.className = "shine"; s.setAttribute("aria-hidden", "true"); d.appendChild(s); });
-    g.from(".bv", {y: 90, opacity: 0, stagger: 0.12, duration: 1.15, ease: "power3.out", clearProps: "opacity,transform", scrollTrigger: {trigger: "#homeBuilds", start: "top 84%"}});
-    g.fromTo(".bv .shine", {xPercent: -130}, {xPercent: 130, stagger: 0.15, duration: 1.3, ease: "power2.inOut", delay: 0.55, scrollTrigger: {trigger: "#homeBuilds", start: "top 84%"}});
-    g.from("#homeParts .prod", {y: 50, opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out", clearProps: "opacity,transform", scrollTrigger: {trigger: "#homeParts", start: "top 86%"}});
-
-    /* sound lab: the cone turns towards you and the red glow builds */
-    g.fromTo("#woofer", {scale: 0.82, rotate: -10}, {scale: 1.04, rotate: 6, ease: "none", scrollTrigger: {trigger: "#sound", start: "top bottom", end: "bottom top", scrub: true}});
-    g.fromTo("#woofer", {"--wg": 0.2}, {"--wg": 1, ease: "none", scrollTrigger: {trigger: "#sound", start: "top 90%", end: "center center", scrub: true}});
-
-    /* hydro dip: the trim piece tilts through a light */
-    const stage = $(".dip-stage"); if (stage) { const sp = document.createElement("i"); sp.className = "spec"; sp.setAttribute("aria-hidden", "true"); stage.appendChild(sp); }
-    g.fromTo("#trim", {rotateX: 34, rotateY: -26}, {rotateX: -8, rotateY: 18, ease: "none", scrollTrigger: {trigger: ".dipsec", start: "top bottom", end: "bottom top", scrub: true}});
-    g.fromTo(".dip-stage .spec", {xPercent: -100}, {xPercent: 100, ease: "none", scrollTrigger: {trigger: ".dipsec", start: "top 80%", end: "bottom 30%", scrub: true}});
-
-    /* visit frame */
-    g.from(".vframe", {y: 80, opacity: 0, duration: 1.2, ease: "power3.out", clearProps: "opacity,transform", scrollTrigger: {trigger: ".vframe", start: "top 85%"}});
-    g.fromTo(".vf-media img", {scale: 1.3}, {scale: 1, ease: "none", scrollTrigger: {trigger: ".vframe", start: "top bottom", end: "bottom top", scrub: true}});
-    g.to(".play", {boxShadow: "0 0 0 18px rgba(255,255,255,0)", repeat: -1, duration: 1.6, ease: "power1.out", startAt: {boxShadow: "0 0 0 0 rgba(255,255,255,.35)"}});
-
+    if (window.Lenis && fine) { const l = new Lenis({lerp: .1}); window.__lenis = l; l.on("scroll", ST.update); g.ticker.add(t => l.raf(t * 1000)); g.ticker.lagSmoothing(0);
+      const lock = new MutationObserver(() => document.body.classList.contains("lock") ? l.stop() : l.start()); lock.observe(document.body, {attributes: true, attributeFilter: ["class"]}); }
+    /* headline letters rise in */
+    const hero = $("#v-home .stage-copy h1");
+    if (hero) g.fromTo($$(".ch", hero), {yPercent: 110, opacity: 0, rotate: 6}, {yPercent: 0, opacity: 1, rotate: 0, duration: 1.1, ease: "expo.out", stagger: .022, delay: .35});
+    g.from("#v-home .stage-copy .eyebrow, #v-home .stage-copy .lede, #stCta > *", {y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: .08, delay: .7, clearProps: "transform,opacity"});
+    $$("#v-home [data-split]").forEach(el => { if (el === hero) return;
+      g.fromTo($$(".ch", el), {yPercent: 105, opacity: 0}, {yPercent: 0, opacity: 1, duration: .9, ease: "expo.out", stagger: .016, scrollTrigger: {trigger: el, start: "top 85%"}}); });
+    /* tunnel tilts in as it arrives */
+    g.fromTo("#tunVp", {rotateX: 10, opacity: .4}, {rotateX: 0, opacity: 1, ease: "none", scrollTrigger: {trigger: ".tunnel", start: "top bottom", end: "center center", scrub: true}});
+    /* deck lifts in */
+    g.from("#deck", {y: 120, opacity: 0, duration: 1.1, ease: "power4.out", clearProps: "transform,opacity", scrollTrigger: {trigger: "#deck", start: "top 85%"}});
+    g.from("#svcList a", {x: -30, opacity: 0, duration: .8, ease: "power3.out", stagger: .06, clearProps: "transform,opacity", scrollTrigger: {trigger: "#svcList", start: "top 80%"}});
+    g.from(".mock", {y: 80, rotateX: 12, opacity: 0, duration: 1.2, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: {trigger: ".mock", start: "top 85%"}});
+    /* layered parallax: background slow, outline word mid, floating cards fast */
+    $$("#plx [data-speed]").forEach(el => { const s = +el.dataset.speed;
+      g.fromTo(el, {y: () => s * innerHeight * .45}, {y: () => -s * innerHeight * .45, ease: "none", scrollTrigger: {trigger: "#plx", start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true}}); });
+    if (fine) { const plx = $("#plx"); plx.addEventListener("pointermove", e => { const x = e.clientX / innerWidth - .5;
+      $$(".fl", plx).forEach((f, i) => g.to(f, {x: x * (24 + i * 14), rotate: x * (i % 2 ? 3 : -3), duration: 1, ease: "power3.out", overwrite: "auto"})); }); }
+    /* bento */
+    g.from(".bento .bx", {y: 60, opacity: 0, duration: 1, ease: "power3.out", stagger: .07, clearProps: "transform,opacity", scrollTrigger: {trigger: ".bento", start: "top 82%"}});
+    $$("[data-num]").forEach(el => { const n = +el.dataset.num, suf = el.textContent.replace(/[0-9]/g, ""), o = {v: 0};
+      g.to(o, {v: n, duration: 1.6, ease: "power2.out", onUpdate: () => el.textContent = Math.round(o.v) + suf, scrollTrigger: {trigger: el, start: "top 88%"}}); });
+    g.from(".cta8 .acts > *", {y: 30, opacity: 0, duration: .9, ease: "power3.out", stagger: .1, clearProps: "transform,opacity", scrollTrigger: {trigger: ".cta8", start: "top 75%"}});
+    grid8("pop");
     ST.refresh();
   }
 })();
+
+}
 </script>
 </body>
 </html>
