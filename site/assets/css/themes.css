@@ -1,0 +1,75 @@
+/* Theme tokens. The build sets <html data-theme="...">. Studio is the chosen look (white, like porsche.com);
+   cinema and bay are kept so the first-screen style can be swapped without touching layout. */
+:root,[data-theme="studio"]{
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(18px,3vw,32px);--hd:80px;--r-lg:22px;
+  --bg:#f2f3f5;--surface:#e9ebee;--card:#ffffff;--field:#ffffff;
+  --text:#0e0f11;--muted:#5d6067;--line:rgba(14,15,17,.08);--line-strong:rgba(14,15,17,.16);
+  --accent:#40a0e0;--accent-ink:#1f7fc0;--accent-soft:rgba(64,160,224,.22);--accent-2:#a02020;
+  --cta:#0e0f11;--cta-text:#fff;--cta-hover:#2a2c30;
+  --chip:rgba(14,15,17,.06);--chip-hover:rgba(14,15,17,.11);
+  --glass:rgba(255,255,255,.72);--hd-bg:rgba(242,243,245,.82);--logo-plate:#0e0f11;
+  --shadow:0 18px 50px -18px rgba(14,15,17,.22);
+  --seq-bg:radial-gradient(120% 80% at 50% 62%,#fff 0%,#f4f5f7 42%,#e4e6e9 100%);
+  --hero-bg:radial-gradient(120% 80% at 50% 62%,#fff 0%,#f4f5f7 42%,#e4e6e9 100%);
+  --ft-bg:#0e0f11;--ft-text:#d6d8dc;--ft-muted:#8a8d93;
+  color-scheme:light;
+}
+[data-theme="cinema"]{
+  --bg:#000;--surface:#0f1012;--card:#141518;--field:#101114;
+  --text:#f5f5f7;--muted:#a1a1a6;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);
+  --accent-ink:#5bb4ee;--cta:#0071e3;--cta-text:#fff;--cta-hover:#0a7cf0;
+  --chip:rgba(255,255,255,.08);--chip-hover:rgba(255,255,255,.14);
+  --glass:rgba(30,30,34,.6);--hd-bg:rgba(10,10,12,.6);--logo-plate:transparent;
+  --shadow:0 18px 50px -18px rgba(0,0,0,.8);
+  --seq-bg:#000;--hero-bg:#000;--ft-bg:#000;
+  color-scheme:dark;
+}
+[data-theme="bay"]{
+  --bg:#05070a;--surface:#0c1118;--card:#101722;--field:#0c1118;
+  --text:#fff;--muted:rgba(255,255,255,.7);--line:rgba(255,255,255,.1);--line-strong:rgba(255,255,255,.18);
+  --accent-ink:#5bb4ee;--cta:#fff;--cta-text:#05070a;--cta-hover:#e6e8eb;
+  --chip:rgba(255,255,255,.1);--chip-hover:rgba(255,255,255,.16);
+  --glass:rgba(5,7,10,.5);--hd-bg:rgba(5,7,10,.6);--logo-plate:transparent;
+  --shadow:0 18px 50px -18px rgba(0,0,0,.8);
+  --seq-bg:#05070a;--hero-bg:#05070a;--ft-bg:#020305;
+  color-scheme:dark;
+}
+@media (max-width:900px){:root{--hd:68px}}
+
+/* ---------- studio hero (style A) ---------- */
+.hero{position:relative;height:250vh}
+.hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--hero-bg)}
+.hero .gl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hero .gl.is-ready{opacity:1}
+.hero .gl canvas{width:100%!important;height:100%!important}
+.hero .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 64%;padding:0 6vw;transition:opacity .8s}
+.hero .gl.is-ready~.fallback{opacity:0}
+.hero .word{position:absolute;left:50%;top:51%;transform:translate(calc(-50% - var(--hp,0)*16vw),-50%);font-family:'Archivo X';font-stretch:125%;font-weight:800;font-size:14.5vw;line-height:1;letter-spacing:-.03em;color:var(--text);opacity:.045;white-space:nowrap;pointer-events:none;user-select:none}
+.hero .top{position:absolute;left:0;right:0;top:calc(var(--hd) + 3vh);z-index:3;text-align:center;padding:0 var(--gut)}
+.seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--chip);font-size:13px;font-weight:500;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{padding:8px 16px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero h1{margin-top:24px}
+.hero .top p{margin:12px auto 0;font-size:17px;color:var(--muted)}
+.hero .top p b{color:var(--accent-2);font-weight:600}
+.hero .heads{position:relative;display:grid}
+.hero .heads>*{grid-area:1/1;transition:opacity .5s,transform .5s}
+.hero .heads>[hidden]{display:block;opacity:0;transform:translateY(10px);pointer-events:none}
+.hero .bot{position:absolute;left:0;right:0;bottom:6vh;z-index:3;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 var(--gut)}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hero .stats{display:flex;gap:44px;font-size:13px;color:var(--muted);align-items:flex-end}
+.hero .stats b{display:block;font-size:22px;color:var(--text);font-weight:600;letter-spacing:-.02em}
+.hero .stats small{font-size:11px;opacity:.75}
+.hero .dots{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:10px}
+.hero .dots i{width:6px;height:6px;border-radius:50%;background:var(--text);opacity:.18;transition:opacity .3s,background .3s}
+.hero .dots i.on{opacity:1;background:var(--accent)}
+@media (max-width:720px){
+  .hero .word{font-size:34vw;top:50%}
+  .hero h1{font-size:40px}.hero .top p{font-size:15px}
+  .seg{font-size:12px}.seg button{padding:7px 11px}
+  .hero .bot{bottom:3vh;gap:16px}.hero .stats{gap:22px;flex-wrap:wrap;justify-content:center}.hero .stats small{flex-basis:100%;text-align:center;margin-top:-10px}
+  .hero .dots{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.hero .stage{position:relative}}

@@ -1,0 +1,1472 @@
+{
+ "CATS": [
+  {
+   "id": "audio",
+   "name": "Audio",
+   "icon": "speakers",
+   "types": [
+    [
+     "stereos",
+     "Stereos and screens"
+    ],
+    [
+     "speakers",
+     "Speakers"
+    ],
+    [
+     "amps",
+     "Amplifiers"
+    ],
+    [
+     "subs",
+     "Subwoofers"
+    ],
+    [
+     "frames",
+     "Frames and adapters"
+    ]
+   ]
+  },
+  {
+   "id": "lighting",
+   "name": "Lighting",
+   "icon": "bulbs",
+   "types": [
+    [
+     "fog",
+     "Fog lights"
+    ],
+    [
+     "tail",
+     "Tail and pillar lights"
+    ],
+    [
+     "ambient",
+     "Ambient lighting"
+    ],
+    [
+     "bulbs",
+     "Headlight bulbs"
+    ]
+   ]
+  },
+  {
+   "id": "interior",
+   "name": "Interior",
+   "icon": "steering",
+   "types": [
+    [
+     "steering",
+     "Steering wheels"
+    ],
+    [
+     "armrests",
+     "Armrests and AC vents"
+    ],
+    [
+     "chargers",
+     "Wireless chargers"
+    ],
+    [
+     "air",
+     "Perfumes and air care"
+    ]
+   ]
+  },
+  {
+   "id": "exterior",
+   "name": "Exterior",
+   "icon": "spoilers",
+   "types": [
+    [
+     "spoilers",
+     "Spoilers"
+    ],
+    [
+     "grilles",
+     "Grilles and conversion kits"
+    ],
+    [
+     "bumpers",
+     "Bumpers and guards"
+    ],
+    [
+     "beading",
+     "Cladding and beading"
+    ]
+   ]
+  },
+  {
+   "id": "cameras",
+   "name": "Cameras",
+   "icon": "dashcams",
+   "types": [
+    [
+     "dashcams",
+     "Dash cameras"
+    ],
+    [
+     "parking",
+     "Reverse and 360° cameras"
+    ]
+   ]
+  },
+  {
+   "id": "utility",
+   "name": "Utility",
+   "icon": "shades",
+   "types": [
+    [
+     "shades",
+     "Sunshades"
+    ],
+    [
+     "charging",
+     "USB and charging"
+    ]
+   ]
+  }
+ ],
+ "P": [
+  {
+   "id": "ct-27378052",
+   "sku": "CT-27378052",
+   "name": "DIAMOND 10.1-inch 2K Android car stereo",
+   "brand": "",
+   "type": "stereos",
+   "cat": "audio",
+   "price": 24999,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-70660367",
+   "sku": "CT-70660367",
+   "name": "Clarion GL-300 9-inch IPS Android car stereo",
+   "brand": "Clarion",
+   "type": "stereos",
+   "cat": "audio",
+   "price": 14160,
+   "fits": [],
+   "v": 1
+  },
+  {
+   "id": "ct-94129994",
+   "sku": "CT-94129994",
+   "name": "myTVS AP-92 Z-Series 9-inch Android car stereo",
+   "brand": "myTVS",
+   "type": "stereos",
+   "cat": "audio",
+   "price": 22999,
+   "fits": [],
+   "v": 2
+  },
+  {
+   "id": "ct-33691651",
+   "sku": "CT-33691651",
+   "name": "myTVS AP-92 SmartTrack 9-inch Android stereo, 4 GB and 64 GB",
+   "brand": "myTVS",
+   "type": "stereos",
+   "cat": "audio",
+   "price": 49000,
+   "fits": [],
+   "v": 3
+  },
+  {
+   "id": "ct-92494215",
+   "sku": "CT-92494215",
+   "name": "Blaupunkt RSE 10.1-inch touchscreen car monitor with HDMI",
+   "brand": "Blaupunkt",
+   "type": "stereos",
+   "cat": "audio",
+   "price": 22280,
+   "fits": [],
+   "v": 4
+  },
+  {
+   "id": "ct-94211054",
+   "sku": "CT-94211054",
+   "name": "JBL Club 602C 6.5-inch 2-way component speakers",
+   "brand": "JBL",
+   "type": "speakers",
+   "cat": "audio",
+   "price": 11990,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-81034607",
+   "sku": "CT-81034607",
+   "name": "Hertz DCX 87.3 2-way coaxial speakers",
+   "brand": "Hertz",
+   "type": "speakers",
+   "cat": "audio",
+   "price": 9990,
+   "fits": [],
+   "v": 1
+  },
+  {
+   "id": "ct-81882826",
+   "sku": "CT-81882826",
+   "name": "Maxxlink ScorpioN midrange speaker, 400 W peak",
+   "brand": "Maxxlink",
+   "type": "speakers",
+   "cat": "audio",
+   "price": 14990,
+   "fits": [],
+   "v": 2
+  },
+  {
+   "id": "ct-45189919",
+   "sku": "CT-45189919",
+   "name": "Nakamichi NHPD100.4 4-channel Class D amplifier, 2800 W max",
+   "brand": "Nakamichi",
+   "type": "amps",
+   "cat": "audio",
+   "price": 21990,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-91710941",
+   "sku": "CT-91710941",
+   "name": "JBL BassPro Hub 200 W spare-tyre subwoofer system",
+   "brand": "JBL",
+   "type": "subs",
+   "cat": "audio",
+   "price": 39990,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-23591402",
+   "sku": "CT-23591402",
+   "name": "Tata Tiago 9-inch Android frame with Canbus",
+   "brand": "",
+   "type": "frames",
+   "cat": "audio",
+   "price": 3750,
+   "fits": [
+    "Tata Tiago"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-88235021",
+   "sku": "CT-88235021",
+   "name": "Celerio 2026 Android double-DIN dashboard frame",
+   "brand": "",
+   "type": "frames",
+   "cat": "audio",
+   "price": 899,
+   "fits": [
+    "Maruti Suzuki Celerio"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-81494982",
+   "sku": "CT-81494982",
+   "name": "9-inch Android frame for Etios and Liva",
+   "brand": "",
+   "type": "frames",
+   "cat": "audio",
+   "price": 830,
+   "fits": [
+    "Toyota Etios",
+    "Toyota Etios Liva"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-58585927",
+   "sku": "CT-58585927",
+   "name": "S-Cross camera activator for Android stereos",
+   "brand": "",
+   "type": "frames",
+   "cat": "audio",
+   "price": 2800,
+   "fits": [
+    "Maruti Suzuki S-Cross"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-14436741",
+   "sku": "CT-14436741",
+   "name": "Ferry 6 to 6.5-inch rain guard and speaker coupler pair",
+   "brand": "",
+   "type": "frames",
+   "cat": "audio",
+   "price": 2000,
+   "fits": [],
+   "v": 4
+  },
+  {
+   "id": "ct-97303755",
+   "sku": "CT-97303755",
+   "name": "Cruleon 180 W tri-colour LED projector fog lights",
+   "brand": "Cruleon",
+   "type": "fog",
+   "cat": "lighting",
+   "price": 14990,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-58496681",
+   "sku": "CT-58496681",
+   "name": "YueMi 90 W LED fog lamps",
+   "brand": "YueMi",
+   "type": "fog",
+   "cat": "lighting",
+   "price": 19990,
+   "fits": [],
+   "v": 1
+  },
+  {
+   "id": "ct-95228169",
+   "sku": "CT-95228169",
+   "name": "Mahindra Scorpio N waterproof tail lights, direct fit",
+   "brand": "",
+   "type": "tail",
+   "cat": "lighting",
+   "price": 30000,
+   "fits": [
+    "Mahindra Scorpio N"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-30948905",
+   "sku": "CT-30948905",
+   "name": "Innova Hycross Alphard-style tail lights, plug and play",
+   "brand": "",
+   "type": "tail",
+   "cat": "lighting",
+   "price": 45000,
+   "fits": [
+    "Toyota Innova Hycross"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-68692963",
+   "sku": "CT-68692963",
+   "name": "Maruti Suzuki Victoris LED connecting tail light",
+   "brand": "",
+   "type": "tail",
+   "cat": "lighting",
+   "price": 19999,
+   "fits": [
+    "Maruti Suzuki Victoris"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-44962305",
+   "sku": "CT-44962305",
+   "name": "Scorpio Classic 2022+ LED pillar lights, red lens",
+   "brand": "",
+   "type": "tail",
+   "cat": "lighting",
+   "price": 8850,
+   "fits": [
+    "Mahindra Scorpio Classic"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-73049515",
+   "sku": "CT-73049515",
+   "name": "Kia Sonet rear pillar LED lights with turn signal, pair",
+   "brand": "",
+   "type": "tail",
+   "cat": "lighting",
+   "price": 5899,
+   "fits": [
+    "Kia Sonet"
+   ],
+   "v": 4
+  },
+  {
+   "id": "ct-57737946",
+   "sku": "CT-57737946",
+   "name": "Ford Endeavour rear LED reflector lights with matrix signal",
+   "brand": "",
+   "type": "tail",
+   "cat": "lighting",
+   "price": 5000,
+   "fits": [
+    "Ford Endeavour"
+   ],
+   "v": 5
+  },
+  {
+   "id": "ct-73077727",
+   "sku": "CT-73077727",
+   "name": "Cardi universal roof light, app-controlled RGB",
+   "brand": "Cardi",
+   "type": "ambient",
+   "cat": "lighting",
+   "price": 9999,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-88114318",
+   "sku": "CT-88114318",
+   "name": "Cardi XUV700 ambient light kit",
+   "brand": "Cardi",
+   "type": "ambient",
+   "cat": "lighting",
+   "price": 24999,
+   "fits": [
+    "Mahindra XUV700"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-30755714",
+   "sku": "CT-30755714",
+   "name": "Cardi K4 26-piece RGB ambient kit, Thar Roxx 2024+",
+   "brand": "Cardi",
+   "type": "ambient",
+   "cat": "lighting",
+   "price": 24999,
+   "fits": [
+    "Mahindra Thar Roxx"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-29457995",
+   "sku": "CT-29457995",
+   "name": "Moco L-24 240 W LED headlight bulbs",
+   "brand": "Moco",
+   "type": "bulbs",
+   "cat": "lighting",
+   "price": 16899,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-97054400",
+   "sku": "CT-97054400",
+   "name": "175 W LED headlight bulb",
+   "brand": "",
+   "type": "bulbs",
+   "cat": "lighting",
+   "price": 3299,
+   "fits": [],
+   "v": 1
+  },
+  {
+   "id": "ct-76433675",
+   "sku": "CT-76433675",
+   "name": "XUV700 real carbon steering wheel",
+   "brand": "",
+   "type": "steering",
+   "cat": "interior",
+   "price": 31000,
+   "fits": [
+    "Mahindra XUV700"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-68145583",
+   "sku": "CT-68145583",
+   "name": "Fronx steering wheel with paddle shifters, middle variant",
+   "brand": "",
+   "type": "steering",
+   "cat": "interior",
+   "price": 7999,
+   "fits": [
+    "Maruti Suzuki Fronx"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-92771166",
+   "sku": "CT-92771166",
+   "name": "Baleno Delta steering wheel with audio controls and hub",
+   "brand": "",
+   "type": "steering",
+   "cat": "interior",
+   "price": 7999,
+   "fits": [
+    "Maruti Suzuki Baleno"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-99023673",
+   "sku": "CT-99023673",
+   "name": "Grand Vitara steering wheel with audio controls",
+   "brand": "",
+   "type": "steering",
+   "cat": "interior",
+   "price": 6500,
+   "fits": [
+    "Maruti Suzuki Grand Vitara"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-36047624",
+   "sku": "CT-36047624",
+   "name": "Toyota Hyryder steering wheel with audio and cruise control",
+   "brand": "",
+   "type": "steering",
+   "cat": "interior",
+   "price": 6500,
+   "fits": [
+    "Toyota Hyryder"
+   ],
+   "v": 4
+  },
+  {
+   "id": "ct-24827921",
+   "sku": "CT-24827921",
+   "name": "Fronx rear AC pipes with original MSGA armrest",
+   "brand": "MSGA",
+   "type": "armrests",
+   "cat": "interior",
+   "price": 13999,
+   "fits": [
+    "Maruti Suzuki Fronx"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-82370010",
+   "sku": "CT-82370010",
+   "name": "Glanza rear AC pipes with original MSGA armrest",
+   "brand": "MSGA",
+   "type": "armrests",
+   "cat": "interior",
+   "price": 8199,
+   "fits": [
+    "Toyota Glanza"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-85534613",
+   "sku": "CT-85534613",
+   "name": "Fronx armrest with AC vent",
+   "brand": "",
+   "type": "armrests",
+   "cat": "interior",
+   "price": 6999,
+   "fits": [
+    "Maruti Suzuki Fronx"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-72878012",
+   "sku": "CT-72878012",
+   "name": "Brezza 2022+ OEM armrest",
+   "brand": "",
+   "type": "armrests",
+   "cat": "interior",
+   "price": 4999,
+   "fits": [
+    "Maruti Suzuki Brezza"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-19162612",
+   "sku": "CT-19162612",
+   "name": "Mahindra Thar 15 W Qi wireless charging pad",
+   "brand": "",
+   "type": "chargers",
+   "cat": "interior",
+   "price": 3650,
+   "fits": [
+    "Mahindra Thar"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-54669866",
+   "sku": "CT-54669866",
+   "name": "Mahindra Thar Roxx 15 W wireless charger",
+   "brand": "",
+   "type": "chargers",
+   "cat": "interior",
+   "price": 3650,
+   "fits": [
+    "Mahindra Thar Roxx"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-65446293",
+   "sku": "CT-65446293",
+   "name": "Mahindra XUV700 15 W wireless charging pad",
+   "brand": "",
+   "type": "chargers",
+   "cat": "interior",
+   "price": 3650,
+   "fits": [
+    "Mahindra XUV700"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-10832127",
+   "sku": "CT-10832127",
+   "name": "Mahindra XUV300 15 W Qi wireless charging pad",
+   "brand": "",
+   "type": "chargers",
+   "cat": "interior",
+   "price": 3650,
+   "fits": [
+    "Mahindra XUV300"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-79119872",
+   "sku": "CT-79119872",
+   "name": "Mahindra XUV 3XO 15 W wireless charging pad",
+   "brand": "",
+   "type": "chargers",
+   "cat": "interior",
+   "price": 3650,
+   "fits": [
+    "Mahindra XUV 3XO"
+   ],
+   "v": 4
+  },
+  {
+   "id": "ct-13603044",
+   "sku": "CT-13603044",
+   "name": "Mahindra Scorpio 15 W Qi wireless charging pad",
+   "brand": "",
+   "type": "chargers",
+   "cat": "interior",
+   "price": 3650,
+   "fits": [
+    "Mahindra Scorpio"
+   ],
+   "v": 5
+  },
+  {
+   "id": "ct-47396089",
+   "sku": "CT-47396089",
+   "name": "Blaupunkt car air purifier with HEPA filter",
+   "brand": "Blaupunkt",
+   "type": "air",
+   "cat": "interior",
+   "price": 9290,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-86421750",
+   "sku": "CT-86421750",
+   "name": "Involve DC Superman car perfume with Batman keychain",
+   "brand": "Involve",
+   "type": "air",
+   "cat": "interior",
+   "price": 1199,
+   "fits": [],
+   "v": 1
+  },
+  {
+   "id": "ct-88531377",
+   "sku": "CT-88531377",
+   "name": "Involve Batman car perfume with keychain and refills",
+   "brand": "Involve",
+   "type": "air",
+   "cat": "interior",
+   "price": 1199,
+   "fits": [],
+   "v": 2
+  },
+  {
+   "id": "ct-11335075",
+   "sku": "CT-11335075",
+   "name": "Involve Joker luxury car perfume spray",
+   "brand": "Involve",
+   "type": "air",
+   "cat": "interior",
+   "price": 1199,
+   "fits": [],
+   "v": 3
+  },
+  {
+   "id": "ct-23448648",
+   "sku": "CT-23448648",
+   "name": "Blissence gel car perfume, marine",
+   "brand": "Blissence",
+   "type": "air",
+   "cat": "interior",
+   "price": 299,
+   "fits": [],
+   "v": 4
+  },
+  {
+   "id": "ct-84073237",
+   "sku": "CT-84073237",
+   "name": "RS-style duck spoiler, gloss black, Skoda Slavia 2022+",
+   "brand": "",
+   "type": "spoilers",
+   "cat": "exterior",
+   "price": 5329,
+   "fits": [
+    "Skoda Slavia"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-85753606",
+   "sku": "CT-85753606",
+   "name": "M-style lip spoiler, gloss black, Volkswagen Virtus 2022+",
+   "brand": "",
+   "type": "spoilers",
+   "cat": "exterior",
+   "price": 6394.8,
+   "fits": [
+    "Volkswagen Virtus"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-59884166",
+   "sku": "CT-59884166",
+   "name": "ABS lip spoiler for Virtus and Slavia",
+   "brand": "",
+   "type": "spoilers",
+   "cat": "exterior",
+   "price": 8000,
+   "fits": [
+    "Volkswagen Virtus",
+    "Skoda Slavia"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-40454371",
+   "sku": "CT-40454371",
+   "name": "Mahindra Thar LED roof spoiler with brake light",
+   "brand": "",
+   "type": "spoilers",
+   "cat": "exterior",
+   "price": 18990,
+   "fits": [
+    "Mahindra Thar"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-29528387",
+   "sku": "CT-29528387",
+   "name": "RS honeycomb front grille, gloss black ABS, Baleno 2022+",
+   "brand": "",
+   "type": "grilles",
+   "cat": "exterior",
+   "price": 8999,
+   "fits": [
+    "Maruti Suzuki Baleno"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-85102702",
+   "sku": "CT-85102702",
+   "name": "Baleno base-to-top model conversion kit",
+   "brand": "",
+   "type": "grilles",
+   "cat": "exterior",
+   "price": 25000,
+   "fits": [
+    "Maruti Suzuki Baleno"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-74208169",
+   "sku": "CT-74208169",
+   "name": "Thar Roxx Wrangler-style front bumper, ABS",
+   "brand": "",
+   "type": "bumpers",
+   "cat": "exterior",
+   "price": 22999,
+   "fits": [
+    "Mahindra Thar Roxx"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-29888672",
+   "sku": "CT-29888672",
+   "name": "Hyundai Creta 2024 front and rear bumper guards, ABS",
+   "brand": "",
+   "type": "bumpers",
+   "cat": "exterior",
+   "price": 10999,
+   "fits": [
+    "Hyundai Creta"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-43049996",
+   "sku": "CT-43049996",
+   "name": "Innova Crysta front bumper protector guards",
+   "brand": "",
+   "type": "bumpers",
+   "cat": "exterior",
+   "price": 7999,
+   "fits": [
+    "Toyota Innova Crysta"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-20000107",
+   "sku": "CT-20000107",
+   "name": "Cnleague MG Windsor EV door side cladding, gloss black",
+   "brand": "Cnleague",
+   "type": "beading",
+   "cat": "exterior",
+   "price": 3200,
+   "fits": [
+    "MG Windsor EV"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-46822233",
+   "sku": "CT-46822233",
+   "name": "Cnleague Kia Seltos 2019+ chrome side beading, 4 pieces",
+   "brand": "Cnleague",
+   "type": "beading",
+   "cat": "exterior",
+   "price": 2992.1,
+   "fits": [
+    "Kia Seltos"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-12256447",
+   "sku": "CT-12256447",
+   "name": "Innova Hycross side beading, black and chrome",
+   "brand": "",
+   "type": "beading",
+   "cat": "exterior",
+   "price": 2599,
+   "fits": [
+    "Toyota Innova Hycross"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-70142619",
+   "sku": "CT-70142619",
+   "name": "Toyota Hyryder side beading, set of 4",
+   "brand": "",
+   "type": "beading",
+   "cat": "exterior",
+   "price": 2389,
+   "fits": [
+    "Toyota Hyryder"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-85109249",
+   "sku": "CT-85109249",
+   "name": "Ciaz side beading, set of 4",
+   "brand": "",
+   "type": "beading",
+   "cat": "exterior",
+   "price": 1699,
+   "fits": [
+    "Maruti Suzuki Ciaz"
+   ],
+   "v": 4
+  },
+  {
+   "id": "ct-87312339",
+   "sku": "CT-87312339",
+   "name": "Blaupunkt BP DC 7080 4K three-channel dash camera, Sony STARVIS",
+   "brand": "Blaupunkt",
+   "type": "dashcams",
+   "cat": "cameras",
+   "price": 18990,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-35185574",
+   "sku": "CT-35185574",
+   "name": "Philips TAC1100 2K front and 1080p rear dash camera, Wi-Fi",
+   "brand": "Philips",
+   "type": "dashcams",
+   "cat": "cameras",
+   "price": 11999,
+   "fits": [],
+   "v": 1
+  },
+  {
+   "id": "ct-71750597",
+   "sku": "CT-71750597",
+   "name": "Blaupunkt 1080p Full HD dash camera",
+   "brand": "Blaupunkt",
+   "type": "dashcams",
+   "cat": "cameras",
+   "price": 5990,
+   "fits": [],
+   "v": 2
+  },
+  {
+   "id": "ct-13753936",
+   "sku": "CT-13753936",
+   "name": "Mtrax MTC-360 1080p 360° night vision camera kit",
+   "brand": "Mtrax",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 15999,
+   "fits": [],
+   "v": 0
+  },
+  {
+   "id": "ct-99239070",
+   "sku": "CT-99239070",
+   "name": "AUCO 360 AVM camera kit",
+   "brand": "Auco",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 13999,
+   "fits": [],
+   "v": 1
+  },
+  {
+   "id": "ct-67698535",
+   "sku": "CT-67698535",
+   "name": "Blaupunkt BP3600 360° HD four-camera kit with night vision",
+   "brand": "Blaupunkt",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 12750,
+   "fits": [],
+   "v": 2
+  },
+  {
+   "id": "ct-16361442",
+   "sku": "CT-16361442",
+   "name": "Philips 360° camera kit for Android stereos",
+   "brand": "Philips",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 7399,
+   "fits": [],
+   "v": 3
+  },
+  {
+   "id": "ct-81481272",
+   "sku": "CT-81481272",
+   "name": "YueMi C4 1080p front and rear AHD camera system",
+   "brand": "YueMi",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 6299,
+   "fits": [],
+   "v": 4
+  },
+  {
+   "id": "ct-61153756",
+   "sku": "CT-61153756",
+   "name": "Blaupunkt AHD 1080p reverse camera",
+   "brand": "Blaupunkt",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 3190,
+   "fits": [],
+   "v": 5
+  },
+  {
+   "id": "ct-51766162",
+   "sku": "CT-51766162",
+   "name": "YueMi 1080p waterproof rear-view camera",
+   "brand": "YueMi",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 2990,
+   "fits": [],
+   "v": 6
+  },
+  {
+   "id": "ct-10368190",
+   "sku": "CT-10368190",
+   "name": "YueMi C-3 1080p rear-view camera with night vision",
+   "brand": "YueMi",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 2499,
+   "fits": [],
+   "v": 7
+  },
+  {
+   "id": "ct-81601766",
+   "sku": "CT-81601766",
+   "name": "Cruleon AHD fish-eye dome camera",
+   "brand": "Cruleon",
+   "type": "parking",
+   "cat": "cameras",
+   "price": 1599,
+   "fits": [],
+   "v": 8
+  },
+  {
+   "id": "ct-55682118",
+   "sku": "CT-55682118",
+   "name": "Custom-fit mesh sunshades, Maruti Swift",
+   "brand": "",
+   "type": "shades",
+   "cat": "utility",
+   "price": 1999,
+   "fits": [
+    "Maruti Suzuki Swift"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-94761864",
+   "sku": "CT-94761864",
+   "name": "Custom-fit sunshades, Hyundai Creta 2020 to 2025",
+   "brand": "",
+   "type": "shades",
+   "cat": "utility",
+   "price": 1999,
+   "fits": [
+    "Hyundai Creta"
+   ],
+   "v": 1
+  },
+  {
+   "id": "ct-40882365",
+   "sku": "CT-40882365",
+   "name": "Custom-fit mesh sunshades, Grand Vitara",
+   "brand": "",
+   "type": "shades",
+   "cat": "utility",
+   "price": 1999,
+   "fits": [
+    "Maruti Suzuki Grand Vitara"
+   ],
+   "v": 2
+  },
+  {
+   "id": "ct-54221014",
+   "sku": "CT-54221014",
+   "name": "Custom-fit mesh sunshades, Hyundai Venue",
+   "brand": "",
+   "type": "shades",
+   "cat": "utility",
+   "price": 1999,
+   "fits": [
+    "Hyundai Venue"
+   ],
+   "v": 3
+  },
+  {
+   "id": "ct-85903271",
+   "sku": "CT-85903271",
+   "name": "Custom-fit mesh sunshades, Toyota Glanza",
+   "brand": "",
+   "type": "shades",
+   "cat": "utility",
+   "price": 1999,
+   "fits": [
+    "Toyota Glanza"
+   ],
+   "v": 4
+  },
+  {
+   "id": "ct-61003657",
+   "sku": "CT-61003657",
+   "name": "Custom-fit UV sunshades, Maruti Ignis",
+   "brand": "",
+   "type": "shades",
+   "cat": "utility",
+   "price": 1999,
+   "fits": [
+    "Maruti Suzuki Ignis"
+   ],
+   "v": 5
+  },
+  {
+   "id": "ct-37019766",
+   "sku": "CT-37019766",
+   "name": "MSGA USB port, Maruti Suzuki OEM fit",
+   "brand": "MSGA",
+   "type": "charging",
+   "cat": "utility",
+   "price": 1500,
+   "fits": [
+    "@Maruti Suzuki"
+   ],
+   "v": 0
+  },
+  {
+   "id": "ct-43219572",
+   "sku": "CT-43219572",
+   "name": "USB to Type-C fast-charging cable",
+   "brand": "",
+   "type": "charging",
+   "cat": "utility",
+   "price": 599,
+   "fits": [],
+   "v": 1
+  }
+ ],
+ "B": [
+  {
+   "id": "thar",
+   "title": "Thar Redefined",
+   "car": "Mahindra Thar",
+   "when": "August 2026",
+   "img": "thar-night.jpg",
+   "w": 674,
+   "h": 1110,
+   "portrait": true,
+   "alt": "Black Mahindra Thar at night with an auxiliary light and red underbody glow",
+   "intro": "A night-ready Thar with lighting inside and out, a new face and a music upgrade.",
+   "parts": [
+    {
+     "n": "Auxiliary lights",
+     "t": "fog",
+     "x": 81,
+     "y": 39
+    },
+    {
+     "n": "Underbody red lighting",
+     "t": "ambient",
+     "x": 22,
+     "y": 93
+    },
+    {
+     "n": "Full-car ambient lighting",
+     "t": "ambient",
+     "x": 25,
+     "y": 27
+    },
+    {
+     "n": "Custom front grille with DRLs",
+     "t": "grilles"
+    },
+    {
+     "n": "Smoked tail lights and reflectors",
+     "t": "tail"
+    },
+    {
+     "n": "Maybach-style AC vents",
+     "t": "armrests"
+    },
+    {
+     "n": "Premium music upgrade",
+     "t": "speakers"
+    }
+   ],
+   "shop": [
+    "ct-40454371",
+    "ct-73077727",
+    "ct-97303755",
+    "ct-19162612"
+   ]
+  },
+  {
+   "id": "ertiga",
+   "title": "Ertiga, fully reworked",
+   "car": "Maruti Suzuki Ertiga",
+   "when": "November 2026",
+   "img": "ertiga-build.jpg",
+   "w": 760,
+   "h": 425,
+   "promo": true,
+   "alt": "Blue Maruti Suzuki Ertiga with black alloy wheels and a roof carrier",
+   "intro": "A family MPV turned into a touring car: a new cabin, new sound and room on the roof.",
+   "parts": [
+    {
+     "n": "M-TEK GO FAR roof carrier",
+     "t": "",
+     "x": 68,
+     "y": 9,
+     "img": "ertiga-roofbox.jpg"
+    },
+    {
+     "n": "Alloy wheels",
+     "t": "",
+     "x": 51,
+     "y": 82,
+     "img": "ertiga-alloys.jpg"
+    },
+    {
+     "n": "Full black cabin, dashboard and roof lining",
+     "t": "",
+     "x": 66,
+     "y": 31
+    },
+    {
+     "n": "JOYING large-screen Android player",
+     "t": "stereos",
+     "img": "ertiga-joying.jpg"
+    },
+    {
+     "n": "Rockford Fosgate amplifier",
+     "t": "amps",
+     "img": "ertiga-rockford.jpg"
+    },
+    {
+     "n": "Hydro-dipped steering wheel",
+     "t": "steering",
+     "img": "ertiga-steering.jpg"
+    },
+    {
+     "n": "Hydro-dipped door handles and armrests",
+     "t": "armrests",
+     "img": "ertiga-handles.jpg"
+    },
+    {
+     "n": "Diamond-quilted seat covers, red stitching",
+     "t": "",
+     "img": "ertiga-seats.jpg"
+    }
+   ],
+   "shop": [
+    "ct-27378052",
+    "ct-45189919",
+    "ct-94211054"
+   ]
+  },
+  {
+   "id": "sclass",
+   "title": "S-Class facelift conversion",
+   "car": "Mercedes-Benz S-Class",
+   "when": "August 2026",
+   "img": "sclass-after-wide.jpg",
+   "before": "sclass-before.jpg",
+   "w": 505,
+   "h": 285,
+   "promo": true,
+   "alt": "Black Mercedes-Benz S-Class after the facelift conversion",
+   "intro": "An older S-Class brought up to the newer face, front and rear, with a factory-fit finish.",
+   "parts": [
+    {
+     "n": "Premium LED headlamps",
+     "t": "",
+     "x": 37,
+     "y": 47,
+     "img": "sclass-detail-1.jpg"
+    },
+    {
+     "n": "S-Class grille",
+     "t": "",
+     "x": 72,
+     "y": 55,
+     "img": "sclass-detail-2.jpg"
+    },
+    {
+     "n": "Front conversion kit",
+     "t": "",
+     "x": 56,
+     "y": 80
+    },
+    {
+     "n": "Rear conversion kit and lamps",
+     "t": "",
+     "img": "sclass-detail-3.jpg"
+    },
+    {
+     "n": "Factory-fit finish",
+     "t": "",
+     "img": "sclass-detail-4.jpg"
+    }
+   ],
+   "shop": []
+  },
+  {
+   "id": "figo",
+   "title": "Figo, tuned for sound",
+   "car": "Ford Figo",
+   "when": "November 2026",
+   "img": "figo-damping.jpg",
+   "w": 560,
+   "h": 352,
+   "alt": "Ford Figo door panel lined with gold sound damping and a new speaker",
+   "intro": "A quieter cabin and cleaner sound: the whole car damped, and new speakers in every door.",
+   "parts": [
+    {
+     "n": "Pioneer speakers in all four doors",
+     "t": "speakers",
+     "x": 20,
+     "y": 78
+    },
+    {
+     "n": "Full-car sound damping",
+     "t": "",
+     "x": 62,
+     "y": 38
+    },
+    {
+     "n": "Two layers of damping in each door",
+     "t": "",
+     "img": "figo-door.jpg"
+    }
+   ],
+   "shop": [
+    "ct-94211054",
+    "ct-81034607",
+    "ct-14436741",
+    "ct-45189919"
+   ]
+  }
+ ],
+ "SERVICES": [
+  {
+   "t": "Interiors and seat covers",
+   "i": "seat",
+   "d": "Leather, leatherette, fabric and suede-like upholstery, with door trims, mats and stitching to match. See the samples in the shop.",
+   "b": "ertiga"
+  },
+  {
+   "t": "Body kits and conversions",
+   "i": "kit",
+   "d": "Front lips, spoilers, side skirts and full facelift conversions, colour-matched and aligned, with an itemised quote.",
+   "b": "sclass"
+  },
+  {
+   "t": "Infotainment and audio",
+   "i": "audio",
+   "d": "Head units, speakers, amplifiers, subwoofers and DSP, with your cameras and steering controls kept working.",
+   "b": "figo"
+  },
+  {
+   "t": "Sound damping",
+   "i": "damp",
+   "d": "Damping sheets through the cabin and doors to cut road noise and tighten the bass.",
+   "b": "figo"
+  },
+  {
+   "t": "Ambient and exterior lighting",
+   "i": "light",
+   "d": "Cabin ambient lighting, underbody glow, auxiliary lamps, DRL grilles and LED upgrades.",
+   "b": "thar"
+  },
+  {
+   "t": "Hydro dipping",
+   "i": "dip",
+   "d": "Carbon fibre, forged carbon, marble and wood-grain finishes for trims you touch every day.",
+   "b": "ertiga"
+  },
+  {
+   "t": "Custom-fit floor mats",
+   "i": "mat",
+   "d": "Mats cut for your exact model, to match the cabin you've chosen.",
+   "link": "#visit",
+   "ll": "Ask for a quote"
+  },
+  {
+   "t": "Performance and utility",
+   "i": "tool",
+   "d": "Roof carriers, guards, steering upgrades and everyday fixes like charging ports and cameras.",
+   "link": "#shop-utility",
+   "ll": "Shop utility parts"
+  }
+ ],
+ "FAQ": [
+  [
+   "How do I order a part?",
+   "Add parts to your cart and send it to us on WhatsApp. We reply to confirm stock, whether it fits your car, the price and a fitting slot. Nothing is paid on this website."
+  ],
+  [
+   "Will the part fit my car?",
+   "Send us the make, model, year and variant, and a photo if you can. The shop's filters show parts listed for your model, and parts marked for most cars fit a wide range."
+  ],
+  [
+   "Will my reverse camera and steering controls still work after a new stereo?",
+   "We fit the right fascia, wiring and adapters so your existing camera and steering controls keep working."
+  ],
+  [
+   "Do I get a price before the work starts?",
+   "Yes. Body kits, conversions and interiors get an itemised quote, and every job is confirmed with the scope, slot and warranty before we start."
+  ],
+  [
+   "Can I see interior materials before choosing?",
+   "Yes. Leather, leatherette, fabric and suede-like samples are in the shop, along with stitching and trim options."
+  ],
+  [
+   "When are you open?",
+   "Monday to Saturday from 11:00 AM to 10:00 PM, and Sunday from 11:30 AM to 6:00 PM, at Shop No. 12 and 13, Veer Hanuman Temple, S.P. Road, Secunderabad."
+  ]
+ ],
+ "ART": {
+  "stereos": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"14\" width=\"48\" height=\"32\" rx=\"3\"/><rect x=\"12\" y=\"18\" width=\"40\" height=\"24\" rx=\"1.5\" opacity=\".5\"/><path class=\"acc\" d=\"M18 36l7-8 6 5 7-9 8 12\"/><path d=\"M26 50h12\"/></svg>",
+  "speakers": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"22\"/><circle cx=\"32\" cy=\"32\" r=\"14\"/><circle class=\"acc\" cx=\"32\" cy=\"32\" r=\"5\"/><path d=\"M32 10v4M32 50v4M10 32h4M50 32h4\"/></svg>",
+  "amps": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"20\" width=\"52\" height=\"24\" rx=\"3\"/><path d=\"M12 20v24M18 20v24M24 20v24M30 20v24M36 20v24\"/><circle class=\"acc\" cx=\"47\" cy=\"32\" r=\"4\"/></svg>",
+  "subs": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"6\"/><circle cx=\"32\" cy=\"32\" r=\"17\"/><circle cx=\"32\" cy=\"32\" r=\"6\"/><circle class=\"acc\" cx=\"32\" cy=\"32\" r=\"21\" stroke-dasharray=\"3 5\"/></svg>",
+  "frames": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16h52l-4 34H10z\"/><rect x=\"14\" y=\"21\" width=\"36\" height=\"22\" rx=\"2\"/><path class=\"acc\" d=\"M20 28h24M20 34h16\"/></svg>",
+  "fog": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"32\" r=\"14\"/><circle cx=\"24\" cy=\"32\" r=\"7\"/><path class=\"acc\" d=\"M42 24h14M42 32h16M42 40h14\"/></svg>",
+  "tail": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 22c10-6 30-8 48-4v24c-18 4-38 2-48-4z\"/><path class=\"acc\" d=\"M14 28h34M14 36h28\" stroke-width=\"2.4\"/></svg>",
+  "ambient": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 40c8-14 40-14 48 0\"/><path class=\"acc\" d=\"M12 44c8-10 32-10 40 0\" stroke-width=\"2.6\"/><path d=\"M20 22l2 4M32 18v5M44 22l-2 4\" opacity=\".7\"/></svg>",
+  "bulbs": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 14h12a12 12 0 0 1 0 24H22z\"/><path d=\"M22 20h-8M22 32h-8M30 38v12M26 50h8\"/><path class=\"acc\" d=\"M50 18l6-3M50 26h7M50 34l6 3\"/></svg>",
+  "steering": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"22\"/><circle cx=\"32\" cy=\"32\" r=\"7\"/><path d=\"M10 32h15M39 32h15M32 39v15\"/><path class=\"acc\" d=\"M6 24l4 3M58 24l-4 3\"/></svg>",
+  "armrests": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 40h44v8H10z\"/><path d=\"M14 40V28a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v12\"/><path class=\"acc\" d=\"M26 30h12\"/></svg>",
+  "chargers": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"10\" width=\"36\" height=\"44\" rx=\"8\"/><path class=\"acc\" d=\"M34 22l-6 10h8l-6 10\"/></svg>",
+  "air": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M24 12h16v8l6 6v28H18V26l6-6z\"/><path class=\"acc\" d=\"M26 38c4-6 8 6 12 0\"/></svg>",
+  "spoilers": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 40c12-10 34-14 52-12l-2 6c-16-1-34 2-46 10z\"/><path class=\"acc\" d=\"M14 44l-2 6M50 34l2 8\"/></svg>",
+  "grilles": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 22h48l-4 20H12z\"/><path d=\"M14 28h36M15 33h34M17 38h30\"/><path class=\"acc\" d=\"M20 26l3 3-3 3M30 26l3 3-3 3M40 26l3 3-3 3\"/></svg>",
+  "bumpers": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 30c4-6 48-6 52 0v10c-4 6-48 6-52 0z\"/><path class=\"acc\" d=\"M14 36h8M42 36h8\"/><path d=\"M26 36h12\"/></svg>",
+  "beading": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 26h52M6 38h52\"/><path class=\"acc\" d=\"M8 32h48\" stroke-width=\"2.6\"/></svg>",
+  "dashcams": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"10\" y=\"20\" width=\"44\" height=\"26\" rx=\"4\"/><circle cx=\"32\" cy=\"33\" r=\"8\"/><circle class=\"acc\" cx=\"32\" cy=\"33\" r=\"3\"/><path d=\"M24 20l3-6h10l3 6\"/></svg>",
+  "parking": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 22h10l4-6h16l4 6h10v26H10z\"/><circle cx=\"32\" cy=\"35\" r=\"9\"/><circle class=\"acc\" cx=\"32\" cy=\"35\" r=\"3\"/></svg>",
+  "shades": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 14h44v36H10z\"/><path d=\"M10 22h44M10 30h44M10 38h44M18 14v36M26 14v36M34 14v36M42 14v36\" opacity=\".45\"/><path class=\"acc\" d=\"M10 14h44\"/></svg>",
+  "charging": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"16\" y=\"14\" width=\"32\" height=\"36\" rx=\"6\"/><rect x=\"24\" y=\"24\" width=\"16\" height=\"6\" rx=\"1\"/><rect class=\"acc\" x=\"24\" y=\"36\" width=\"16\" height=\"5\" rx=\"2.5\"/></svg>"
+ },
+ "PV": {
+  "stereos": 3,
+  "tail": 2,
+  "steering": 2,
+  "chargers": 2,
+  "shades": 2,
+  "parking": 2,
+  "frames": 2,
+  "speakers": 2,
+  "air": 2,
+  "beading": 2,
+  "armrests": 2,
+  "spoilers": 2,
+  "ambient": 2,
+  "bumpers": 2
+ },
+ "SVC_ICON": {
+  "seat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 21V9a3 3 0 0 1 6 0v6h5a2 2 0 0 1 2 2v4\"/><path d=\"M7 15h6\"/></svg>",
+  "kit": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 15c4-4 13-6 18-5l-1 3c-6 0-11 1-16 5z\"/></svg>",
+  "audio": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>",
+  "damp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M4 8h16M4 12h16M4 16h16\"/><path d=\"M8 4v16\" opacity=\".5\"/></svg>",
+  "light": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z\"/></svg>",
+  "dip": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/></svg>",
+  "mat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M6 4h12l1 16H5z\"/><path d=\"M8 8h8M8 12h8\" opacity=\".5\"/></svg>",
+  "tool": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 6.5a4 4 0 0 0 5 5L12 19a2 2 0 0 1-3-3z\"/></svg>"
+ },
+ "ASK": [
+  "Audio",
+  "Lighting",
+  "Interiors",
+  "Body kit",
+  "Hydro dipping",
+  "Sound damping",
+  "Cameras",
+  "Accessories"
+ ],
+ "PROMO_NOTE": "Promotional image from the shop's Instagram. Instagram marks some of these posts as made with AI, so real photos of this car are still to come."
+}

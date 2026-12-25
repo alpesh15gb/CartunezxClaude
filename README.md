@@ -3,13 +3,17 @@
 The Cartunez shop and portfolio site for **cartunez.in**. It is a static site served by nginx in a Docker container, behind the server's own (system) nginx, which handles the domain and HTTPS.
 
 ```
-site/                       the website (index.html + assets/img)
+site/                       the built website that nginx serves (do not edit by hand)
+web/                        the site's source: web/src (pages' assets), web/tools/build.py, web/tools/legacy-data.json
+tools/hero3d/               source of the 3D studio car (three.js), builds web/src/assets/js/hero3d.js
 Dockerfile                  nginx:alpine image that serves site/
-nginx/container.conf        nginx config inside the container
+nginx/container.conf        nginx config inside the container (pretty URLs, caching, 404 page)
 docker-compose.yml          runs the container on 127.0.0.1:8080
 nginx/cartunez.in.conf      system nginx site for cartunez.in (reverse proxy to :8080)
 .github/workflows/deploy.yml  redeploys on every push to main
 ```
+
+To change the site: edit `web/tools/legacy-data.json` (parts, prices, builds, services, FAQ) or `web/src`, then run `python3 web/tools/build.py --out site` and push. The shop sends orders to WhatsApp until `web/src/assets/js/config.js` gets a Medusa URL and key; see `web/README.md`.
 
 How it works: you push to `main`, GitHub Actions connects to the VPS over SSH, pulls the new code into `/opt/cartunez` and runs `docker compose up -d --build`. The system nginx forwards cartunez.in to the container, so a deploy needs no nginx change.
 

@@ -1,0 +1,10 @@
+{
+  "name": "cartunez-hero3d",
+  "private": true,
+  "description": "Source of web/src/assets/js/hero3d.js: the white studio 3D car on the home page.",
+  "scripts": {
+    "build": "esbuild src/hero.js --bundle --minify --format=iife --target=es2019 --outfile=../../web/src/assets/js/hero3d.js"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.24.0" }
+}
