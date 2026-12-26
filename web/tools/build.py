@@ -199,7 +199,7 @@ def bcard(b, r):
 def home():
     r = ""
     heads = {
-      "default": ("Fitted, not just sold.", 'Car accessories, chosen and fitted in our <b>Secunderabad</b> bay.', None),
+      "default": ("Get your car rolling in style.", 'Car accessories, chosen and fitted in our <b>Secunderabad</b> bay.', None),
       "lighting": ("Light it your way.", "Fog lamps, tail lights, ambient light and brighter bulbs.", "lighting"),
       "audio": ("Hear every note.", "Stereos, speakers, amps and subs, tuned for your cabin.", "audio"),
       "interior": ("Sit somewhere better.", "Seat covers, steering wheels, armrests and chargers.", "interior"),
